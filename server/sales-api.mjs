@@ -7,10 +7,12 @@ import {runSalesTurn,recordCheckout,recordQuote,recordProof} from './sales-turn.
 import {publicPricing,clientSalesPayload,resolvePackageId} from './pricing.mjs';
 import {calculateWebEstimate} from './web-builder.mjs';
 import { createProviderKeyPool, normalizeProviderKeys } from './provider-keys.mjs';
+import { clientAddress, originKind } from './request.mjs';
 
 export const SALES_COOKIE='ilogic_visitor';
 const base='/api/project-assistant';
 const cookieToken=req=>(req.headers.cookie||'').split(';').map(p=>p.trim()).find(p=>p.startsWith(SALES_COOKIE+'='))?.slice(SALES_COOKIE.length+1)||'';
+const bearerToken=req=>/^Bearer ([\w-]{43})$/.exec(req.headers.authorization||'')?.[1]||'';
 const sameToken=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 async function read(req,max=8192,binary=false){const chunks=[];let size=0;if(Number(req.headers['content-length'])>max)throw new SalesError('file_too_large',413);for await(const chunk of req){size+=chunk.length;if(size>max)throw new SalesError('file_too_large',413);chunks.push(chunk);}const bytes=Buffer.concat(chunks);if(binary)return bytes;try{return JSON.parse(bytes.toString('utf8'));}catch{throw new SalesError('invalid_request');}}
 function setCookie(req,res,value,remember=false,remove=false){res.setHeader('Set-Cookie',`${SALES_COOKIE}=${value}; Path=/api; HttpOnly; SameSite=Lax${req.socket.encrypted?'; Secure':''}${remove?'; Max-Age=0':remember?'; Max-Age=2592000':''}`);}
@@ -28,7 +30,9 @@ export function createSalesHandler(options={}){
     let config;
     const send=(status,data)=>{if(res.destroyed||res.writableEnded)return;res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(config?clientSalesPayload(data,config):data));};
     try{
-      if(req.headers.origin){let host;try{host=new URL(req.headers.origin).host;}catch{throw new SalesError('forbidden',403);}if(host!==req.headers.host)throw new SalesError('forbidden',403);}
+      const origin=originKind(req,options.allowedOrigins);if(!origin)throw new SalesError('forbidden',403);
+      // Browsers may block cookies on another domain, so the separate website keeps its session token itself.
+      const crossSite=origin==='allowed',saveCookie=(...args)=>{if(!crossSite)setCookie(req,res,...args);};
       config=getConfig();
       const language=new URL(req.url,'http://local').searchParams.get('lang')==='en'?'en':'ar';
       if(hasPlaceholders(config)){
@@ -37,10 +41,10 @@ export function createSalesHandler(options={}){
       }
       if(route===base+'/packages'&&req.method==='GET')return send(200,publicPricing(config,language));
       const db=getStore(config);
-      let raw=cookieToken(req),session=db.session(raw);
+      let raw=crossSite?bearerToken(req):cookieToken(req),session=db.session(raw);
       if(route===base+'/session'&&req.method==='GET'){
-        if(!session){session=db.createSession();raw=session.rawToken;setCookie(req,res,raw,true);}
-        else if(!session.remember){db.remember(session,true);session={...session,remember:1};setCookie(req,res,raw,true);}
+        if(!session){session=db.createSession();raw=session.rawToken;saveCookie(raw,true);if(crossSite)return send(200,{...db.snapshot(session,config,language),sessionToken:raw});}
+        else if(!session.remember){db.remember(session,true);session={...session,remember:1};saveCookie(raw,true);}
         return send(200,db.snapshot(session,config,language));
       }
       if(!session)throw new SalesError('session_required',401);
@@ -50,7 +54,7 @@ export function createSalesHandler(options={}){
         const proof=db.proof(id,route.slice((base+'/proof/').length));
         res.writeHead(200,{'Content-Type':proof.mime,'Content-Disposition':`attachment; filename="transfer-${proof.id}.${proof.mime==='image/png'?'png':proof.mime==='image/jpeg'?'jpg':'webp'}"`,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});return res.end(proof.content);
       }
-      if(route===base+'/session'&&req.method==='DELETE'){db.forget(session);setCookie(req,res,'',false,true);return send(200,{forgotten:true});}
+      if(route===base+'/session'&&req.method==='DELETE'){db.forget(session);saveCookie('',false,true);return send(200,{forgotten:true});}
       if(req.method!=='POST')throw new SalesError('method_not_allowed',405);
       if(route===base+'/proof'){
         const orderId=req.headers['x-order-id'];if(typeof orderId!=='string')throw new SalesError('invalid_request');
@@ -63,13 +67,13 @@ export function createSalesHandler(options={}){
       if(route===base+'/estimate'){
         const now=Date.now();
         for(const [key,entry] of estimateLimits)if(now-entry.start>=60_000)estimateLimits.delete(key);
-        const address=req.socket.remoteAddress||'local',keys=[`session:${id}`,`address:${address}`];
+        const address=clientAddress(req,options.trustedProxies),keys=[`session:${id}`,`address:${address}`];
         const entries=keys.map(key=>[key,estimateLimits.get(key)||{start:now,count:0}]);
         if(entries.some(([,entry])=>entry.count>=(options.maxEstimatesPerMinute||120)))throw new SalesError('rate_limit',429);
         for(const [key,entry] of entries)estimateLimits.set(key,{...entry,count:entry.count+1});
         return send(200,calculateWebEstimate(config,body));
       }
-      if(route===base+'/session'){if(body.remember!==true)throw new SalesError('invalid_request');db.remember(session,true);session={...session,remember:1};setCookie(req,res,raw,true);return send(200,db.snapshot(session,config,language));}
+      if(route===base+'/session'){if(body.remember!==true)throw new SalesError('invalid_request');db.remember(session,true);session={...session,remember:1};saveCookie(raw,true);return send(200,db.snapshot(session,config,language));}
       if(route===base+'/profile'){db.profile(id,body);db.event(id,'contact_details_received',{purpose:'project_followup',source:'customer'});return send(200,db.snapshot(session,config,language));}
       if(route===base+'/reset'){db.newConversation(id);return send(200,db.snapshot(session,config,language));}
       if(route===base+'/order'){if(typeof body.orderId!=='string')throw new SalesError('invalid_request');db.selectOrder(id,body.orderId);return send(200,db.snapshot(session,config,language));}
@@ -82,7 +86,7 @@ export function createSalesHandler(options={}){
         return send(200,{...cached,sales:db.snapshot(session,config,body.language)});
       }
       if(active.has(id))throw new SalesError('conversation_busy',409);
-      const now=Date.now();if(now-start>600_000){limits.clear();total=0;start=now;}const address=req.socket.remoteAddress||'local',count=limits.get(address)||0;
+      const now=Date.now();if(now-start>600_000){limits.clear();total=0;start=now;}const address=clientAddress(req,options.trustedProxies),count=limits.get(address)||0;
       if(count>=(options.maxRequestsPerWindow||15)||total>=(options.maxTotalRequestsPerWindow||60)||active.size>=3)throw new SalesError('rate_limit',429);
       limits.set(address,count+1);total++;active.add(id);
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20_000);

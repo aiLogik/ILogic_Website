@@ -34,6 +34,7 @@
   "partner.form.fileHint": "Up to 3 PDF, PNG or JPG files, no larger than 10 MB each.",
   "partner.form.selectFiles": "Choose files",
   "partner.form.fileLocal": "Selected files stay on your device. Submission is currently unavailable.",
+  "partner.form.fileSend": "Files are sent with your application when you press “Submit application”.",
   "partner.form.fileReselect": "Choose your files again after reloading. The draft saves text fields only.",
   "partner.form.removeFile": "Remove {name}",
   "partner.form.collaboration": "Preferred way to work together",

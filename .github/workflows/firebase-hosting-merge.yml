@@ -31,6 +31,8 @@ jobs:
       - name: Run tests
         run: node --test scripts/*.test.mjs
       - name: Build and prerender website
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npm run build
       - name: Deploy live website
         uses: FirebaseExtended/action-hosting-deploy@v0

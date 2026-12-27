@@ -51,7 +51,7 @@ git push origin main
 
 إعدادات الباقات والدفع في `server/sales-config.json`. بيانات المساعد محفوظة في `.data/assistant/`؛ احتفظ بها عند نقل المشروع. الأمر `npm run sales:admin -- config-check` يعرض حالة الإعدادات دون تغيير البيانات.
 
-Firebase Hosting ينشر الواجهة فقط. المساعد يحتاج خادم API مربوطًا بالموقع ليعمل على النسخة المنشورة، وإعدادات TEST الحالية مخصصة للتشغيل المحلي.
+Firebase Hosting ينشر الواجهة فقط. الشات والفورمات تحتاج نشر [سيرفر الـAPI](docs/BACKEND.md) وضبط `VITE_API_URL`.
 
 ## التحقق
 

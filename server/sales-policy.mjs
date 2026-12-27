@@ -14,8 +14,19 @@ export function guardSalesEnvironment(config,environment=process.env.NODE_ENV||'
   if(hasPlaceholders(config)&&(!['development','test'].includes(environment)||process.env.NODE_ENV==='production'))throw new SalesError('placeholder_config_in_production',503);
   return config;
 }
+const readSalesConfig=()=>validateSalesConfig(JSON.parse(fs.readFileSync(new URL('./sales-config.json', import.meta.url), 'utf8')));
 export function loadSalesConfig({environment=process.env.NODE_ENV||'development'}={}) {
-  return guardSalesEnvironment(validateSalesConfig(JSON.parse(fs.readFileSync(new URL('./sales-config.json', import.meta.url), 'utf8'))),environment);
+  return guardSalesEnvironment(readSalesConfig(),environment);
+}
+// Until real packages and bank details replace the placeholders, the public assistant only
+// understands the need and collects contact details. It cannot show a price or open an order.
+export function leadOnlyConfig(){
+  return {leadOnly:true,packages:[],offers:[],pricingServices:[],depositPercent:25,payment:{enabled:false,beneficiary:'',bank:'',account:'',instructions:{ar:'',en:''}}};
+}
+let deployed;
+export function deploymentSalesConfig(){
+  if(!deployed){const config=readSalesConfig();deployed=hasPlaceholders(config)?leadOnlyConfig():config;}
+  return deployed;
 }
 export function validateSalesConfig(config) {
   if (!config || !Array.isArray(config.packages) || !Array.isArray(config.offers) || config.depositPercent !== 25 || !config.payment) fail();

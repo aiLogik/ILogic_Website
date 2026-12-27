@@ -6,6 +6,7 @@
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "vite",
+    "start": "node server/index.mjs",
     "predev": "node scripts/prepare-home-assets.mjs",
     "build": "vite build",
     "prebuild": "node scripts/prepare-home-assets.mjs",
@@ -20,6 +21,7 @@
     "test:contact": "node --test scripts/contact.test.mjs",
     "test:partners": "node --test scripts/partners.test.mjs scripts/partner-form.test.mjs",
     "test:sales": "node --test scripts/sales.test.mjs scripts/sales-flow.test.mjs scripts/sales-confirmation.test.mjs scripts/project-assistant.test.mjs scripts/web-builder.test.mjs",
+    "test:backend": "node --test scripts/backend.test.mjs",
     "test:pricing": "node --test scripts/web-builder.test.mjs scripts/pricing-page.test.mjs",
     "sales:admin": "node scripts/sales-admin.mjs"
   },

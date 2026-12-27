@@ -10,6 +10,8 @@ function quoteSlots(q,language){return {package:customerPackageName(q.package,la
 export function contactFromText(message){
   const out={};const email=message.match(/\b[^\s@]+@[^\s@]+\.[^\s@]+\b/);if(email)out.email=email[0];
   const phone=message.match(/(?:رقمي|رقمى|رقم\s+(?:التواصل|الموبايل|الهاتف)|تواصل|واتساب|phone|mobile)\s*(?:هو|is|:)?\s*(\+?[0-9٠-٩][0-9٠-٩ ()-]{6,29})/i);if(phone)out.phone=phone[1].trim();
+  // Customers usually answer a request for their number with the number alone.
+  if(!out.phone){const bare=message.match(/(?:^|[^\p{N}+])(\+?[0-9٠-٩][0-9٠-٩ ()-]{8,20}[0-9٠-٩])(?![\p{N}])/u);const digits=bare?.[1].replace(/[^0-9٠-٩]/g,'').length;if(digits>=10&&digits<=15&&/^[+0٠]|^20|^966|^971/.test(bare[1]))out.phone=bare[1].trim();}
   const name=message.match(/(?:اسمي|اسمى|my name is)\s+([^\n،,]{2,80}?)(?=\s+(?:و?رقم|و?تواصل|و?phone|و?mobile|و?email)|[\n،,]|$)/i);if(name)out.name=name[1].trim();return out;
 }
 function choosePackage(config,kind,rejected=[]){
@@ -49,6 +51,20 @@ export function planSalesTurn({db,id,config,message,language,decision}){
 
   // Identity and enquiries are routed before financial stage handling, including legacy stuck sessions.
   if(a.intent==='question'&&['identity','capabilities'].includes(a.questionKind))return p(a.questionKind,{},true,knownBusiness?'Answer the current identity/capability question directly, then optionally one useful scope question. Do not mention locked payment or ask for consent.':'Answer the current identity/capability question in one short sentence and ask what business they run. Do not recommend or price a package yet.');
+  if(config.leadOnly){
+    const contact=contactFromText(message),reachable=!!(contact.phone||contact.email||visitor.profile.phone||visitor.profile.email);
+    const safe=' Avoid the words design, color, template and layout. No price, package, duration or promise.';
+    if(contact.phone||contact.email){state.stage='requirements';return p('lead_captured',{},false,'The customer just left contact details. Thank them and say the ILogik team will contact them about their request. Do not repeat the details, ask for them again or state when.'+safe);}
+    if(a.intent==='question'&&['price','discount'].includes(a.questionKind)){state.stage='requirements';return p('lead_price',{},true,(reachable?'Explain that the cost depends on what they need and the team will send a tailored quote. Ask ONE question about the scope.':'Explain that the cost depends on what they need and the team prepares a tailored quote. Ask for their WhatsApp number so the team can send it.')+safe);}
+    if(a.intent==='reject')return p('reject_clarify',{},true,'Respect what they refused and ask ONE useful question about what they need instead.'+safe);
+    if(a.intent==='other'&&!isAdvance(message)&&a.requestedKind==='unknown'&&!a.business&&!knownBusiness)return p('other',{},false,'Respond calmly and directly to the latest message in ONE short sentence, offering to understand their need.'+safe);
+    if(a.intent==='question'&&a.questionKind==='scope')return p('question',{},true,'Answer the actual question directly using approved capabilities, then at most one useful question.'+safe);
+    if(!knownBusiness)return intake();
+    state.stage='requirements';state.leadQuestions=(state.leadQuestions||0)+1;
+    if(state.leadQuestions===1)return p('lead_scope',{},true,'Acknowledge their business and ask ONE useful question about what the website, store or system must do for it.'+safe);
+    if(!reachable)return p('lead_contact',{},true,'Acknowledge the latest detail briefly, then ask for their WhatsApp number so the ILogik team can continue with them.'+safe);
+    return p('lead_continue',{},false,'Respond directly to the latest message. The team already has their contact details, so do not ask for them again; confirm the detail will be reviewed with their request.'+safe);
+  }
   if(a.requestedKind==='unsupported')return p('unavailable',{},true,'Answer that this needs a custom approved scope rather than a website package. Ask one useful business question; do not invent a price or package.');
   if(a.intent==='other'&&!isAdvance(message)&&a.requestedKind==='unknown'&&!a.business)return p('other',{},false,'Respond calmly and DIRECTLY to the latest aside or insult in ONE short sentence, offering to understand their need. No payment demand, consent instructions, pressure or invented action.');
   if(snapshot.order){

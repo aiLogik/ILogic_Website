@@ -17,24 +17,33 @@ import ProjectQuickActions from '../ProjectQuickActions';
 import badge from '../../assets/img/ilogic-badge.svg';
 import monogram from '../../assets/img/shape/ilogic-monogram.svg';
 import assets from '../../data/homeAssets.json';
+import { apiAvailable } from '../../data/api';
+import { submitLabInterest } from '../../data/formRequests';
 import { projects, processSteps, roadmap, labChoices, faqKeys, validateLabInterest } from '../../data/homeContent';
 
+const showConfirmation = node => node?.scrollIntoView({ block: 'center', behavior: 'instant' });
+
 function LabInterestForm() {
-  const { t } = useLocale();
+  const { t, language } = useLocale();
   const whatsapp = useSocialLinks().find(link => link.id === 'whatsapp');
+  const [status, setStatus] = useState('idle');
   const [values, setValues] = useState({ choice: '', email: '', website: '' });
   const [errors, setErrors] = useState({});
-  const handleSubmit = event => {
+  const handleSubmit = async event => {
     event.preventDefault();
-    setErrors(validateLabInterest(values));
-    // TODO: Connect an approved form backend before enabling submission. User requested continuing without integration.
-    // No request, storage, mailing-list enrollment or success message is performed.
+    if (!apiAvailable || status === 'sending') return;
+    const found = validateLabInterest(values);
+    setErrors(found);
+    if (found.blocked || found.choice || found.email) return;
+    setStatus('sending');
+    try { await submitLabInterest(values, language); setStatus('sent'); } catch { setStatus('error'); }
   };
+  if (status === 'sent') return <div id="lab-interest" className="home-lab-form ab-contact" role="status" ref={showConfirmation}><p className="home-lab-received"><strong>{t('home.lab.received')}</strong></p><p className="home-form-note">{t('home.lab.receivedText')}</p></div>;
   return <form id="lab-interest" className="home-lab-form ab-contact" onSubmit={handleSubmit} aria-describedby="lab-availability">
     <fieldset><legend>{t('home.lab.question')}</legend><div className="home-radio-chips">{labChoices.map(choice => <label key={choice}><input type="radio" name="system" value={choice} required checked={values.choice === choice} onChange={() => { setValues({ ...values, choice }); setErrors({ ...errors, choice: '' }); }} /><span>{t(`home.lab.${choice}`)}</span></label>)}</div>{errors.choice && <p className="home-field-error" role="alert">{t(errors.choice)}</p>}</fieldset>
     <div className="home-lab-email"><label htmlFor="lab-email">{t('home.lab.email')}</label><input id="lab-email" name="email" type="email" autoComplete="email" dir="ltr" maxLength={254} required value={values.email} onChange={event => setValues({ ...values, email: event.target.value })} onBlur={() => setErrors({ ...errors, email: validateLabInterest(values).email })} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'lab-email-error' : undefined} />{errors.email && <p id="lab-email-error" className="home-field-error" role="alert">{t(errors.email)}</p>}</div>
     <div className="home-honeypot" aria-hidden="true"><label htmlFor="lab-website">{t('home.lab.honeypot')}</label><input id="lab-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={event => setValues({ ...values, website: event.target.value })} /></div>
-    <button className="primary-btn-one" type="submit" disabled aria-describedby="lab-availability">{t('home.lab.join')} <ArrowIcon /></button><p id="lab-availability" className="home-form-note">{t('home.lab.unavailable')}</p>{whatsapp && <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" className="home-text-link">{t('home.cta.whatsapp')} <ArrowIcon /></a>}
+    <button className="primary-btn-one" type="submit" disabled={!apiAvailable || status === 'sending'} aria-describedby="lab-availability">{t(status === 'sending' ? 'home.lab.sending' : 'home.lab.join')} <ArrowIcon /></button><p id="lab-availability" className="home-form-note">{t(apiAvailable ? 'home.lab.consent' : 'home.lab.unavailable')}</p>{status === 'error' && <p className="home-field-error" role="alert">{t('home.lab.sendError')}</p>}{whatsapp && <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" className="home-text-link">{t('home.cta.whatsapp')} <ArrowIcon /></a>}
   </form>;
 }
 

@@ -2,6 +2,8 @@ import { createElement, useEffect, useRef, useState } from 'react';
 import { useLocale } from '../../i18n/useLocale';
 import { useSocialLinks } from '../useSocialLinks';
 import { ArrowIcon } from '../home/BrandElements';
+import { apiAvailable } from '../../data/api';
+import { submitPartnerApplication } from '../../data/formRequests';
 import { PARTNER_DRAFT_KEY, PARTNER_COOLDOWN_KEY, formSteps, systemTypes, systemStages, collaborationTypes, normalizeWhatsApp, validatePartnerField, validatePartnerStep, validatePartnerFiles, restorePartnerDraft, persistPartnerDraft } from '../../data/partnerForm';
 
 const stepKeys = ['about', 'system', 'collaboration'];
@@ -75,9 +77,8 @@ function FormSuccess({ referenceCode }) {
   </div>;
 }
 
-// Frontend only: no network client, service config, request or upload is included.
-// A future caller may supply a submission callback; success requires its confirmed reference.
-export default function PartnerApplicationForm({ onSubmitApplication }) {
+// Without a configured API the form stays usable for drafting. Success requires a confirmed reference.
+export default function PartnerApplicationForm({ onSubmitApplication = apiAvailable ? submitPartnerApplication : undefined }) {
   const { t, language } = useLocale();
   const whatsapp = useSocialLinks().find(link => link.id === 'whatsapp');
   const [draft, setDraft] = useState(() => restorePartnerDraft(browserStorage()));
@@ -193,7 +194,7 @@ export default function PartnerApplicationForm({ onSubmitApplication }) {
     </div></fieldset>
     <fieldset className="partner-form-step" hidden={step !== 2} disabled={busy} aria-label={t('partner.form.step.collaboration')}><div className="partner-form-grid">
       {renderField('currentClients')}
-      <div className="partner-form-field is-wide"><label id="partner-files-label" htmlFor="partner-files"><FieldLabel name="files"/></label><div className="partner-file-picker"><input id="partner-files" type="file" name="files" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" onChange={chooseFiles} aria-labelledby="partner-files-label" aria-invalid={!!errors.files} aria-describedby={`partner-files-hint${errors.files ? ' partner-files-error' : ''}`} /><span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>{t('partner.form.selectFiles')}</span></div><p className="partner-form-hint" id="partner-files-hint">{t('partner.form.fileHint')}</p><p className="partner-form-hint">{t('partner.form.fileLocal')}</p>
+      <div className="partner-form-field is-wide"><label id="partner-files-label" htmlFor="partner-files"><FieldLabel name="files"/></label><div className="partner-file-picker"><input id="partner-files" type="file" name="files" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" onChange={chooseFiles} aria-labelledby="partner-files-label" aria-invalid={!!errors.files} aria-describedby={`partner-files-hint${errors.files ? ' partner-files-error' : ''}`} /><span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>{t('partner.form.selectFiles')}</span></div><p className="partner-form-hint" id="partner-files-hint">{t('partner.form.fileHint')}</p><p className="partner-form-hint">{t(onSubmitApplication ? 'partner.form.fileSend' : 'partner.form.fileLocal')}</p>
         {files.length > 0 && <ul className="partner-selected-files">{files.map((file,index) => <li key={`${file.name}-${file.lastModified}`}><span dir="auto">{file.name}</span><small dir="ltr">{(file.size / 1024 / 1024).toFixed(1)} MB</small><button type="button" aria-label={format(t('partner.form.removeFile'), { name: file.name })} onClick={() => { setFiles(previous => previous.filter((_, fileIndex) => fileIndex !== index)); setErrors(previous => ({ ...previous, files: '' })); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></li>)}</ul>}
         {reselectFiles && <p className="partner-form-hint" role="status">{t('partner.form.fileReselect')}</p>}{errors.files && <p className="partner-form-field-error" id="partner-files-error">{t(errors.files)}</p>}
       </div>

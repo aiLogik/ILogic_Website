@@ -34,6 +34,7 @@
   "partner.form.fileHint": "حتى 3 ملفات PDF أو PNG أو JPG، بحد أقصى 10 MB للملف.",
   "partner.form.selectFiles": "اختر ملفات",
   "partner.form.fileLocal": "الملفات المختارة تبقى على جهازك؛ الإرسال غير مفعّل حاليًا.",
+  "partner.form.fileSend": "تُرسل الملفات مع الطلب عند الضغط على «إرسال الطلب».",
   "partner.form.fileReselect": "أعد اختيار الملفات بعد إعادة تحميل الصفحة؛ المسودة تحتفظ بالبيانات النصية فقط.",
   "partner.form.removeFile": "إزالة {name}",
   "partner.form.collaboration": "طريقة التعاون المفضلة",
