@@ -1,0 +1,679 @@
+{
+  "placeholder": true,
+  "packages": [
+    {
+      "id": "test-landing",
+      "publicId": "landing",
+      "contentKey": "landing",
+      "pricingPage": false,
+      "pricingEmphasis": false,
+      "pendingPolicies": {},
+      "placeholder": true,
+      "service": "web",
+      "enabled": false,
+      "name": {
+        "ar": "TEST-LANDING",
+        "en": "TEST-LANDING"
+      },
+      "features": {
+        "ar": [
+          "صفحة واحدة، بدون حجز أو متجر"
+        ],
+        "en": [
+          "One page, without booking or a store"
+        ]
+      },
+      "priceMinor": 500000,
+      "minimumPriceMinor": 450000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "active": false
+    },
+    {
+      "id": "test-business",
+      "publicId": "business",
+      "contentKey": "business",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "pendingPolicies": {},
+      "placeholder": true,
+      "service": "web",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-BUSINESS",
+        "en": "TEST-BUSINESS"
+      },
+      "features": {
+        "ar": [
+          "5 صفحات ولغة واحدة وأسئلة شائعة؛ الحجز إضافة اختيارية"
+        ],
+        "en": [
+          "5 pages, one language and FAQs; booking is optional"
+        ]
+      },
+      "priceMinor": 1200000,
+      "minimumPriceMinor": 1200000,
+      "maxDiscountPercent": 0,
+      "currency": "EGP",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "active": true,
+      "pricingOrder": 0
+    },
+    {
+      "id": "test-store",
+      "publicId": "store",
+      "contentKey": "store",
+      "pricingPage": true,
+      "pricingEmphasis": true,
+      "pendingPolicies": {},
+      "placeholder": true,
+      "service": "store",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-STORE",
+        "en": "TEST-STORE"
+      },
+      "features": {
+        "ar": [
+          "متجر إلكتروني"
+        ],
+        "en": [
+          "Online store"
+        ]
+      },
+      "priceMinor": 2500000,
+      "minimumPriceMinor": 2250000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pricingOrder": 1
+    },
+    {
+      "id": "test-business-basic",
+      "placeholder": true,
+      "service": "web",
+      "enabled": false,
+      "name": {
+        "ar": "TEST-BUSINESS-BASIC",
+        "en": "TEST-BUSINESS-BASIC"
+      },
+      "features": {
+        "ar": [
+          "موقع تعريفي حتى 5 صفحات، بدون حجز أو متجر"
+        ],
+        "en": [
+          "Business website with up to 5 pages, without booking or a store"
+        ]
+      },
+      "priceMinor": 800000,
+      "minimumPriceMinor": 720000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "business-basic",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "active": false,
+      "pricingPage": false
+    },
+    {
+      "id": "test-business-plus",
+      "placeholder": true,
+      "service": "web",
+      "enabled": false,
+      "name": {
+        "ar": "TEST-BUSINESS-PLUS",
+        "en": "TEST-BUSINESS-PLUS"
+      },
+      "features": {
+        "ar": [
+          "موقع متعدد الصفحات بلغتين مع حجز"
+        ],
+        "en": [
+          "Bilingual multi-page website with booking"
+        ]
+      },
+      "priceMinor": 1800000,
+      "minimumPriceMinor": 1620000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "business-plus",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "active": false,
+      "pricingPage": false
+    },
+    {
+      "id": "test-store-starter",
+      "placeholder": true,
+      "service": "store",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-STORE-STARTER",
+        "en": "TEST-STORE-STARTER"
+      },
+      "features": {
+        "ar": [
+          "متجر حتى 50 منتجًا مع سلة وطلبات، بدون ربط دفع إلكتروني"
+        ],
+        "en": [
+          "Store with up to 50 products, cart and orders, without online payment integration"
+        ]
+      },
+      "priceMinor": 1500000,
+      "minimumPriceMinor": 1350000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "store-starter",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "contentKey": "storeStarter",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "pendingPolicies": {},
+      "pricingOrder": 0
+    },
+    {
+      "id": "test-store-plus",
+      "placeholder": true,
+      "service": "store",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-STORE-PLUS",
+        "en": "TEST-STORE-PLUS"
+      },
+      "features": {
+        "ar": [
+          "متجر بلغتين حتى 200 منتج مع إدارة الطلبات والمخزون"
+        ],
+        "en": [
+          "Bilingual store with up to 200 products and order and inventory management"
+        ]
+      },
+      "priceMinor": 3500000,
+      "minimumPriceMinor": 3150000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "store-plus",
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "contentKey": "storePlus",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "pendingPolicies": {},
+      "pricingOrder": 2
+    },
+    {
+      "id": "test-seo-basic",
+      "placeholder": true,
+      "service": "seo",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEO-BASIC",
+        "en": "TEST-SEO-BASIC"
+      },
+      "features": {
+        "ar": [
+          "بداية لتحسين ظهور نشاطك"
+        ],
+        "en": [
+          "A starting point for your search visibility"
+        ]
+      },
+      "priceMinor": 250000,
+      "minimumPriceMinor": 225000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "seo-basic",
+      "contentKey": "seoBasic",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "monthly",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 0
+    },
+    {
+      "id": "test-seo-growth",
+      "placeholder": true,
+      "service": "seo",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEO-GROWTH",
+        "en": "TEST-SEO-GROWTH"
+      },
+      "features": {
+        "ar": [
+          "نطاق تحسين ظهور نتفق عليه معك"
+        ],
+        "en": [
+          "A search visibility scope agreed with you"
+        ]
+      },
+      "priceMinor": 500000,
+      "minimumPriceMinor": 450000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "seo-growth",
+      "contentKey": "seoGrowth",
+      "pricingPage": true,
+      "pricingEmphasis": true,
+      "billingType": "monthly",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 1
+    },
+    {
+      "id": "test-seo-advanced",
+      "placeholder": true,
+      "service": "seo",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEO-ADVANCED",
+        "en": "TEST-SEO-ADVANCED"
+      },
+      "features": {
+        "ar": [
+          "نطاق يناسب احتياج نشاطك في البحث"
+        ],
+        "en": [
+          "A search visibility scope for your business needs"
+        ]
+      },
+      "priceMinor": 900000,
+      "minimumPriceMinor": 810000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "seo-advanced",
+      "contentKey": "seoAdvanced",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "monthly",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 2
+    },
+    {
+      "id": "test-sys-crm",
+      "placeholder": true,
+      "service": "systems",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SYS-CRM",
+        "en": "TEST-SYS-CRM"
+      },
+      "features": {
+        "ar": [
+          "متابعة العملاء في مكان واحد"
+        ],
+        "en": [
+          "Keep customer follow-up in one place"
+        ]
+      },
+      "priceMinor": 2000000,
+      "minimumPriceMinor": 1800000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sys-crm",
+      "contentKey": "sysCrm",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 0
+    },
+    {
+      "id": "test-sys-business",
+      "placeholder": true,
+      "service": "systems",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SYS-BUSINESS",
+        "en": "TEST-SYS-BUSINESS"
+      },
+      "features": {
+        "ar": [
+          "تنظيم إدارة شغلك حسب احتياجك"
+        ],
+        "en": [
+          "Organize business management around your needs"
+        ]
+      },
+      "priceMinor": 4500000,
+      "minimumPriceMinor": 4050000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sys-business",
+      "contentKey": "sysBusiness",
+      "pricingPage": true,
+      "pricingEmphasis": true,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 1
+    },
+    {
+      "id": "test-sys-custom",
+      "placeholder": true,
+      "service": "systems",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SYS-CUSTOM",
+        "en": "TEST-SYS-CUSTOM"
+      },
+      "features": {
+        "ar": [
+          "نظام يتحدد نطاقه بعد دراسة نشاطك"
+        ],
+        "en": [
+          "A system scoped after reviewing your business"
+        ]
+      },
+      "priceMinor": 9000000,
+      "minimumPriceMinor": 8100000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sys-custom",
+      "contentKey": "sysCustom",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "one_time",
+      "pricingType": "starting_from",
+      "pendingPolicies": {},
+      "pricingOrder": 2
+    },
+    {
+      "id": "test-auto-basic",
+      "placeholder": true,
+      "service": "automation",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-AUTO-BASIC",
+        "en": "TEST-AUTO-BASIC"
+      },
+      "features": {
+        "ar": [
+          "بداية لتقليل المهام المتكررة"
+        ],
+        "en": [
+          "A starting point for repetitive tasks"
+        ]
+      },
+      "priceMinor": 400000,
+      "minimumPriceMinor": 360000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "auto-basic",
+      "contentKey": "autoBasic",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 0
+    },
+    {
+      "id": "test-auto-advanced",
+      "placeholder": true,
+      "service": "automation",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-AUTO-ADVANCED",
+        "en": "TEST-AUTO-ADVANCED"
+      },
+      "features": {
+        "ar": [
+          "تنظيم خطوات العمل المتكررة"
+        ],
+        "en": [
+          "Organize recurring steps in your work"
+        ]
+      },
+      "priceMinor": 1000000,
+      "minimumPriceMinor": 900000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "auto-advanced",
+      "contentKey": "autoAdvanced",
+      "pricingPage": true,
+      "pricingEmphasis": true,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 1
+    },
+    {
+      "id": "test-auto-full",
+      "placeholder": true,
+      "service": "automation",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-AUTO-FULL",
+        "en": "TEST-AUTO-FULL"
+      },
+      "features": {
+        "ar": [
+          "نطاق أوسع نحدده حسب سير شغلك"
+        ],
+        "en": [
+          "A broader scope shaped around your workflow"
+        ]
+      },
+      "priceMinor": 2000000,
+      "minimumPriceMinor": 1800000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "auto-full",
+      "contentKey": "autoFull",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 2
+    },
+    {
+      "id": "test-sec-scan",
+      "placeholder": true,
+      "service": "security",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEC-SCAN",
+        "en": "TEST-SEC-SCAN"
+      },
+      "features": {
+        "ar": [
+          "فهم احتياج موقعك للأمان"
+        ],
+        "en": [
+          "Understand your website security needs"
+        ]
+      },
+      "priceMinor": 300000,
+      "minimumPriceMinor": 270000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sec-scan",
+      "contentKey": "secScan",
+      "pricingPage": true,
+      "pricingEmphasis": true,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 1
+    },
+    {
+      "id": "test-sec-fix",
+      "placeholder": true,
+      "service": "security",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEC-FIX",
+        "en": "TEST-SEC-FIX"
+      },
+      "features": {
+        "ar": [
+          "فحص ومعالجة ضمن نطاق متفق عليه"
+        ],
+        "en": [
+          "Review and remediation within an agreed scope"
+        ]
+      },
+      "priceMinor": 800000,
+      "minimumPriceMinor": 720000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sec-fix",
+      "contentKey": "secFix",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "one_time",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 2
+    },
+    {
+      "id": "test-sec-monthly",
+      "placeholder": true,
+      "service": "security",
+      "enabled": true,
+      "name": {
+        "ar": "TEST-SEC-MONTHLY",
+        "en": "TEST-SEC-MONTHLY"
+      },
+      "features": {
+        "ar": [
+          "متابعة احتياجات الأمان باشتراك شهري"
+        ],
+        "en": [
+          "Monthly follow-up on security needs"
+        ]
+      },
+      "priceMinor": 250000,
+      "minimumPriceMinor": 225000,
+      "maxDiscountPercent": 10,
+      "currency": "EGP",
+      "publicId": "sec-monthly",
+      "contentKey": "secMonthly",
+      "pricingPage": true,
+      "pricingEmphasis": false,
+      "billingType": "monthly",
+      "pricingType": "fixed",
+      "pendingPolicies": {},
+      "pricingOrder": 0
+    }
+  ],
+  "offers": [
+    {
+      "id": "test-landing-offer-20261121",
+      "placeholder": true,
+      "packageId": "test-landing",
+      "enabled": true,
+      "discountPercent": 10,
+      "startsAt": "2026-11-21T18:00:00Z",
+      "endsAt": "2026-11-28T18:00:00Z",
+      "windowMinutes": 30,
+      "cooldownHours": 48
+    }
+  ],
+  "depositPercent": 25,
+  "payment": {
+    "placeholder": true,
+    "enabled": true,
+    "beneficiary": "TEST BENEFICIARY",
+    "bank": "TEST BANK",
+    "account": "0000000000",
+    "instructions": {
+      "ar": "اختبار محلي فقط: حوّل قيمة العربون وابعت سكرين التحويل هنا في الشات",
+      "en": "Local test only: transfer the deposit and attach the receipt in this chat"
+    }
+  },
+  "webBuilder": {
+    "enabled": true,
+    "basePackageId": "test-business",
+    "firstYearIncluded": true,
+    "included": {
+      "pages": 5,
+      "languages": 1,
+      "dynamicSections": 0,
+      "blog": 0,
+      "legalPages": 0,
+      "migration": 0
+    },
+    "limits": {
+      "pages": {
+        "min": 5,
+        "max": 100
+      },
+      "languages": {
+        "min": 1,
+        "max": 10
+      },
+      "dynamicSections": {
+        "min": 0,
+        "max": 30
+      },
+      "blog": {
+        "min": 0,
+        "max": 1
+      },
+      "legalPages": {
+        "min": 0,
+        "max": 1
+      },
+      "migration": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "addons": {
+      "pages": {
+        "priceMinor": 80000
+      },
+      "languages": {
+        "priceMinor": 250000
+      },
+      "dynamicSections": {
+        "priceMinor": 150000
+      },
+      "blog": {
+        "priceMinor": 300000
+      },
+      "legalPages": {
+        "priceMinor": 80000
+      },
+      "migration": {
+        "priceMinor": 250000
+      },
+      "bookingRequest": {
+        "priceMinor": 250000
+      }
+    },
+    "annualSubscription": {
+      "priceMinor": 8000,
+      "currency": "USD",
+      "emailBoxes": 5,
+      "domainClientOwned": true
+    },
+    "securityIncluded": [],
+    "pendingPolicies": {
+      "renewalEgpCalculation": null,
+      "implementationDuration": null,
+      "revisionRounds": null,
+      "warranty": null,
+      "maintenance": null
+    }
+  },
+  "pricingServices": [
+    "web",
+    "store",
+    "seo",
+    "systems",
+    "automation",
+    "security"
+  ]
+}

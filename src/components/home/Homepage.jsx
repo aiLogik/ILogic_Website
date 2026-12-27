@@ -13,6 +13,7 @@ import BrandText from './BrandText';
 import HeroVisual from './HeroVideo';
 import AssetFrame from './ProjectMedia';
 import useProjectRotation from './useProjectRotation';
+import ProjectQuickActions from '../ProjectQuickActions';
 import badge from '../../assets/img/ilogic-badge.svg';
 import monogram from '../../assets/img/shape/ilogic-monogram.svg';
 import assets from '../../data/homeAssets.json';
@@ -45,7 +46,8 @@ export default function Homepage() {
   const arrow = language === 'ar' ? '←' : '→';
   return <div className="ilogic-home">
     <section className="ab-hero home-hero home-hero--cinematic identity-section p-relative overflow-hidden" aria-labelledby="home-title"><HeroVisual background /><div className="ab-hero-shape" aria-hidden="true"><div className="ab-hero-shape-3 position-absolute"><img src={monogram} alt="" width="96" height="112" /></div></div><div className="container"><div className="ab-hero-content">
-      <div className="home-hero-layout"><div className="home-hero-message"><p className="ab-section-subtitle home-hero-eyebrow">{t('home.hero.eyebrow')}</p><h1 id="home-title" className="hero-heading"><span className="ab-hero-title">{t('home.hero.title')}</span><span className="ab-hero-title ab-hero-title-right">{t('home.hero.highlight')}</span></h1><div className="home-hero-copy"><p>{t('home.hero.text')}</p><div className="home-actions"><Link className="primary-btn-one" to="/contact#contact-form">{t('home.hero.start')} <ArrowIcon /></Link><a className="primary-btn-one home-button-outline" href="#works">{t('home.hero.works')} <ArrowIcon /></a></div></div></div></div>
+      <ProjectQuickActions className="project-quick-hero" />
+      <div className="home-hero-layout"><div className="home-hero-message"><p className="ab-section-subtitle home-hero-eyebrow">{t('home.hero.eyebrow')}</p><h1 id="home-title" className="hero-heading"><span className="ab-hero-title">{t('home.hero.title')}</span>{' '}<span className="ab-hero-title ab-hero-title-right">{t('home.hero.highlight')}</span></h1><div className="home-hero-copy"><p>{t('home.hero.text')}</p><div className="home-actions"><Link className="primary-btn-one" to="/projects">{t('home.hero.works')} <ArrowIcon /></Link><button type="button" className="primary-btn-one home-button-outline">{t('home.hero.products')} <ArrowIcon /></button></div></div></div></div>
       <div className="home-signature-badge" aria-hidden="true"><div className="rotate360"><img src={badge} alt="" width="160" height="160" /></div></div>
       <nav className="home-hero-social" aria-label={t('home.social.label')}><SocialLinks text /></nav>
     </div></div></section>

@@ -47,7 +47,7 @@ try{
   const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails)throw new Error(result.exceptionDetails.exception?.description||'Rendering failed');return result.result.value;};
   await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1200,height:630,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'http://127.0.0.1:4193/'});
   for(let n=0;n<80;n++){if(await evaluate('document.readyState==="complete"&&!!document.querySelector("svg")'))break;await delay(100);}
-  await evaluate('Promise.all([document.fonts.load(\'600 72px "IBM Plex Sans Arabic"\',"برنامج شركاء"),document.fonts.load("600 56px Kanit","ILogic")]).then(()=>document.fonts.ready).then(()=>true)');
+  await evaluate('Promise.all([document.fonts.load(\'600 72px "IBM Plex Sans Arabic"\',"برنامج شركاء"),document.fonts.load("600 56px Kanit","ILogik")]).then(()=>document.fonts.ready).then(()=>true)');
   const shot=await send('Page.captureScreenshot',{format:'png'});
   const og=await evaluate(`(async()=>{const img=new Image();img.src='data:image/png;base64,${shot.data}';await img.decode();const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL('image/webp',.9).split(',')[1];})()`);
   fs.mkdirSync('public/images',{recursive:true});fs.writeFileSync('public/images/og-partners.webp',Buffer.from(og,'base64'));

@@ -3,17 +3,19 @@ import { createRoot } from 'react-dom/client';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './scss/main.scss';
 import App from './App';
+import { pricingPageAvailable } from './data/siteFeatures.js';
 
 // Keep the prerendered page visible until its initial route can render in one commit.
 // This prevents a suspended route from briefly pulling the footer into the first viewport.
 const initialPath = location.pathname.replace(/\/+$/, '') || '/';
-const [initialHome, initialPartners, initialAbout, initialServices, initialProjects, initialContact, initialLegacyContent] = await Promise.all([
+const [initialHome, initialPartners, initialAbout, initialServices, initialProjects, initialContact, initialPricing, initialLegacyContent] = await Promise.all([
   initialPath === '/' ? import('./pages/Home') : null,
   initialPath === '/partners' ? import('./pages/PartnersPage') : null,
   initialPath === '/about' ? import('./pages/AboutPage') : null,
   ['/services','/servicePage'].includes(initialPath) ? import('./pages/ServicePage') : null,
   ['/projects','/projectPage'].includes(initialPath) ? import('./pages/ProjectPage') : null,
   initialPath === '/contact' ? import('./pages/Contact') : null,
+  pricingPageAvailable && initialPath === '/pricing' ? import('./pages/PricingPage') : null,
   initialPath === '/' ? import('./components/LegacyContent') : null,
 ]);
 
@@ -29,6 +31,6 @@ if (['/', '/about', '/partners', '/services', '/servicePage', '/projects', '/pro
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App initialHome={initialHome?.default} initialPartners={initialPartners?.default} initialAbout={initialAbout?.default} initialServices={initialServices?.default} initialProjects={initialProjects?.default} initialContact={initialContact?.default} initialLegacyContent={initialLegacyContent?.default} />
+    <App initialHome={initialHome?.default} initialPartners={initialPartners?.default} initialAbout={initialAbout?.default} initialServices={initialServices?.default} initialProjects={initialProjects?.default} initialContact={initialContact?.default} initialPricing={initialPricing?.default} initialLegacyContent={initialLegacyContent?.default} />
   </StrictMode>,
 );

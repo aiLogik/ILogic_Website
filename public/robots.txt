@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-logika.web.app/sitemap.xml
+Sitemap: https://ilogik.net/sitemap.xml

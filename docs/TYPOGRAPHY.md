@@ -18,11 +18,3 @@
 
 - [Alexandria — Google Fonts source](https://github.com/google/fonts/tree/main/ofl/alexandria)
 - [Manrope — Google Fonts source](https://github.com/google/fonts/tree/main/ofl/manrope)
-
-## التحقق
-
-تصحيح الوضوح: بعض كلاسات القالب كانت تضيف أربع نسخ من ظل النص حول الحرف. أُلغيت ظلال النص وتحديده في المحتوى الحي للموقع، وعولجت ألوان الكلاسات التي كانت تعتمد على الحروف المفرغة. تباعد الحروف الإنجليزية أصبح أهدأ، مع مسافة سطر أكبر للعناوين العربية والإنجليزية. الشعارات والصور والألوان والمحتوى الدلالي لم تتغير.
-
-`node homepage-preview.local/audit.mjs typography-legibility` يفحص سبعة مسارات في اللغتين وعند 375 و768 و1440px: غياب text-shadow وtext-stroke من النصوص، وزن 700 وحجم متوارث للكلمات المميّزة، وعدم وجود تمرير أفقي. التقرير والصور في `homepage-preview.local/typography-legibility/`.
-
-`node homepage-preview.local/audit.mjs typography-review` يفحص تحميل الخطوط الفعلي، الخط المحسوب للعناوين والفقرات وحقول النموذج، عدم تداخل روابط التنقل وعدم وجود تمرير أفقي. يشمل الرئيسية ومن نحن والشركاء باللغتين، عند 375 و768 و1440px. النتائج والصور في `homepage-preview.local/typography-review/`.

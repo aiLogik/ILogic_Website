@@ -2,6 +2,11 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.hostname === 'ai-logika.web.app' || location.hostname === 'ai-logika.firebaseapp.com') {
+        location.replace('%ILOGIK_SITE_ORIGIN%' + location.pathname + location.search + location.hash);
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/ilogic-icon-v2.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
@@ -14,11 +19,11 @@
       html body { min-height: 100vh; background: var(--ab-bg, #ffffff); color: var(--ab-white, #111111); }
       #root { min-height: 100vh; }
     </style>
-    <meta name="application-name" content="ILogic" />
-    <meta name="author" content="ILogic" />
+    <meta name="application-name" content="ILogik" />
+    <meta name="author" content="ILogik" />
     <!-- ilogic:seo:start -->
-    <meta data-ilogic-head name="description" content="ILogic شركة برمجيات تبني مواقع تجلب العملاء وتقدّم SEO وأنظمة مخصصة وأتمتة، بخبرة من السوق الروسي لخدمة مصر والشرق الأوسط." />
-    <title data-ilogic-head>ILogic | شركة برمجيات ومواقع وأنظمة ذكية في مصر</title>
+    <meta data-ilogic-head name="description" content="ILogik لتطوير المواقع والمتاجر الإلكترونية وأنظمة إدارة العمل والأتمتة وتحسين الظهور في البحث، لعملاء في مصر والشرق الأوسط." />
+    <title data-ilogic-head>ILogik | شركة برمجيات ومواقع وأنظمة ذكية في مصر</title>
     <!-- ilogic:seo:end -->
     <script>
       try {

@@ -1,7 +1,10 @@
+import { pricingPagePublished } from './siteFeatures.js';
+
 export const menuItems = [
   { title: 'Home', link: '/' },
   { title: 'About Us', link: '/about', relatedPaths: ['/teamPage', '/teamDetails', '/testimonialPage'] },
   { title: 'services.breadcrumb.current', link: '/services', relatedPaths: ['/servicePage', '/serviceDetails'] },
+  ...(pricingPagePublished ? [{ title: 'pricing.nav', link: '/pricing' }] : []),
   { title: 'projects.title', link: '/projects', relatedPaths: ['/projectPage', '/projectDetails'] },
   { title: 'home.nav.partners', link: '/partners' },
   // Blog routes are reserved until their real content is ready.

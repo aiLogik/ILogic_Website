@@ -1,8 +1,9 @@
 import ar from '../i18n/homepage.ar.json' with { type: 'json' };
 import en from '../i18n/homepage.en.json' with { type: 'json' };
 import { faqKeys } from '../data/homeContent.js';
+import { PRODUCTION_URL } from './siteUrl.js';
 
-export const PRODUCTION_URL = 'https://ai-logika.web.app/';
+export { PRODUCTION_URL };
 export const copyFor = language => language === 'en' ? en : ar;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
 
@@ -23,7 +24,7 @@ export function buildHomeMetadata(language = 'ar', { heroImage = '', socialLinks
   const profiles = officialSocialProfiles(socialLinks);
   const organization = {
     '@type': 'Organization', '@id': `${PRODUCTION_URL}#organization`,
-    name: 'ILogic', url: PRODUCTION_URL, logo: `${PRODUCTION_URL}ilogic-icon-v2.svg`,
+    name: 'ILogik', url: PRODUCTION_URL, logo: `${PRODUCTION_URL}ilogic-icon-v2.svg`,
     foundingDate: '2023', areaServed: ['Egypt', 'Middle East'],
     ...(profiles.length ? { sameAs: profiles } : {}),
   };
@@ -52,7 +53,7 @@ export function renderSeoHead(metadata) {
     `<link data-ilogic-head rel="alternate" hreflang="ar" href="${escapeHtml(alternateBase)}" />`,
     `<link data-ilogic-head rel="alternate" hreflang="en" href="${escapeHtml(alternateBase)}?lang=en" />`,
     `<link data-ilogic-head rel="alternate" hreflang="x-default" href="${escapeHtml(alternateBase)}" />`,
-    tag('og:type', 'website', true), tag('og:site_name', 'ILogic', true),
+    tag('og:type', 'website', true), tag('og:site_name', 'ILogik', true),
     tag('og:title', title, true), tag('og:description', description, true),
     tag('og:url', canonical, true), tag('og:locale', locale, true),
     ...(metadata.alternateLocale ? [tag('og:locale:alternate', metadata.alternateLocale, true)] : []),

@@ -8,15 +8,20 @@ import { buildAboutMetadata } from '../src/seo/aboutSeo.js';
 import { buildServicesMetadata } from '../src/seo/servicesSeo.js';
 import { buildProjectsMetadata } from '../src/seo/projectsSeo.js';
 import { buildContactMetadata } from '../src/seo/contactSeo.js';
+import { buildPricingMetadata } from '../src/seo/pricingSeo.js';
 import { sectors } from '../src/data/homeSectors.js';
+import { pricingPagePublished } from '../src/data/siteFeatures.js';
+import { writeSiteSeo } from './write-site-seo.mjs';
 
 const assets = JSON.parse(fs.readFileSync('src/data/heroAssets.json', 'utf8'));
+writeSiteSeo('public');
+writeSiteSeo('dist');
 const socialConfig = JSON.parse(fs.readFileSync('public/social-links.json', 'utf8'));
 const metadata = buildHomeMetadata('ar', { heroImage: assets.og.available ? assets.og.src : '', socialLinks: resolveSocialLinks(socialConfig) });
 const manifest = JSON.parse(fs.readFileSync('dist/.vite/manifest.json', 'utf8'));
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
-  const { renderHome, renderPartners, renderAbout, renderServices, renderProjects, renderContact } = await server.ssrLoadModule('/src/entry-server.jsx');
+  const { renderHome, renderPartners, renderAbout, renderServices, renderProjects, renderContact, renderPricing } = await server.ssrLoadModule('/src/entry-server.jsx');
   const template = fs.readFileSync('dist/index.html', 'utf8');
   for (const page of [
     { render: renderHome, metadata, destination:'dist/index.html', heading:'home-title' },
@@ -25,6 +30,7 @@ try {
     { render: renderServices, metadata:buildServicesMetadata('ar', { socialLinks:resolveSocialLinks(socialConfig), heroImage:assets.og.available ? assets.og.src : '' }), destination:'dist/services/index.html', heading:'services-title' },
     { render: renderProjects, metadata:buildProjectsMetadata('ar', { socialLinks:resolveSocialLinks(socialConfig), heroImage:assets.og.available ? assets.og.src : '' }), destination:'dist/projects/index.html', heading:'projects-title' },
     { render: renderContact, metadata:buildContactMetadata('ar', { socialLinks:resolveSocialLinks(socialConfig), heroImage:assets.og.available ? assets.og.src : '' }), destination:'dist/contact/index.html', heading:'contact-title' },
+    ...(pricingPagePublished ? [{ render: renderPricing, metadata:buildPricingMetadata('ar', { socialLinks:resolveSocialLinks(socialConfig), heroImage:assets.og.available ? assets.og.src : '' }), destination:'dist/pricing/index.html', heading:'pricing-title' }] : []),
   ]) {
   let body = page.render('ar', socialConfig);
   if (page.heading === 'home-title') {

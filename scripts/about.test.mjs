@@ -31,8 +31,8 @@ test('about metadata describes this page, with AboutPage schema and no inherited
     const org = graph.find(item => item['@type'] === 'Organization');
     assert.equal(page.mainEntity['@id'], org['@id']);
     const head = renderSeoHead(metadata);
-    assert.match(head, /hreflang="en" href="https:\/\/ai-logika.web.app\/about\?lang=en"/);
-    assert.match(head, /hreflang="x-default" href="https:\/\/ai-logika.web.app\/about"/);
+    assert(head.includes(`hreflang="en" href="${PRODUCTION_URL}about?lang=en"`));
+    assert(head.includes(`hreflang="x-default" href="${PRODUCTION_URL}about"`));
     assert.doesNotMatch(head, /FAQPage/);
   }
 });

@@ -78,7 +78,7 @@ try {
       const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const text = walker.currentNode.textContent.trim();
-        if (/[A-Za-z]{3}/.test(text) && !/ILogic|FlowMate|Webflow|HTML|JavaScript|WCAG|WordPress|Adobe|Google|EcoBrand Solutions|@/.test(text)) foreign.push(text);
+        if (/[A-Za-z]{3}/.test(text) && !/ILogik|FlowMate|Webflow|HTML|JavaScript|WCAG|WordPress|Adobe|Google|EcoBrand Solutions|@/.test(text)) foreign.push(text);
       }
       return { lang: root.lang, dir: root.dir, viewport: innerWidth, scrollWidth:root.scrollWidth, scrollX, overflow: root.scrollWidth > innerWidth + 2, outside, foreign: [...new Set(foreign)], heading: document.querySelector('main h1').innerText, font: getComputedStyle(document.body).fontFamily, fontReady: document.fonts.check('400 16px "IBM Plex Sans Arabic"') };
     })()`);

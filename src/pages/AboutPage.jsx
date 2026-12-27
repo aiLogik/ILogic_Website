@@ -5,6 +5,7 @@ import BrandLogo from '../components/BrandLogo';
 import { ArrowIcon, LineIcon, SectionHeading } from '../components/home/BrandElements';
 import assets from '../data/homeAssets.json';
 import HeadingWords from '../components/home/HeadingWords';
+import VideoIntro from '../components/home/VideoIntro';
 
 const services = [['web', 'web'], ['seo', 'seo'], ['systems', 'business'], ['automation', 'automation']];
 const principles = [['understand', 'seo'], ['purpose', 'automation'], ['team', 'brand']];
@@ -54,15 +55,15 @@ export default function AboutPage() {
   const { t, language } = useLocale();
   const whatsapp = useSocialLinks().find(link => link.id === 'whatsapp');
   return <div className="ilogic-home ilogic-about">
-    <section className="about-hero ab-bg" aria-labelledby="about-title">
-      <div className="container">
+    <section className="about-hero ab-bg has-page-video" aria-labelledby="about-title">
+      <VideoIntro page="about">
         <nav className="about-breadcrumb" aria-label={t('about.breadcrumb.label')}><ol><li><Link to="/">{t('about.breadcrumb.home')}</Link></li><li aria-hidden="true">{language === 'ar' ? '←' : '→'}</li><li aria-current="page">{t('about.breadcrumb.current')}</li></ol></nav>
         <div className="about-hero-grid">
           <div className="about-hero-message"><p className="ab-section-subtitle">{t('about.hero.eyebrow')}</p><h1 id="about-title">{t('about.hero.title')}<span>{t('about.hero.highlight')}</span></h1></div>
           <div className="about-hero-intro"><p className="about-lead">{t('about.hero.text')}</p><div className="home-actions"><a className="primary-btn-one" href="#about-story">{t('about.hero.story')}<ArrowIcon /></a><Link className="home-text-link" to="/contact#contact-form">{t('about.hero.contact')}<ArrowIcon /></Link></div></div>
         </div>
-        <BrandJourney />
-      </div>
+      </VideoIntro>
+      <div className="container"><BrandJourney /></div>
     </section>
 
     <section id="about-story" className="about-section" aria-labelledby="about-story-title">
@@ -86,7 +87,7 @@ export default function AboutPage() {
     </section>
 
     <section id="about-innovators" className="about-section ab-bg" aria-labelledby="about-innovators-title">
-      <div className="container about-innovators-grid"><div className="about-innovators-copy"><SectionHeading eyebrow="about.innovators.eyebrow" title="about.innovators.title" id="about-innovators-title" /><p className="about-lead">{t('about.innovators.text')}</p><p>{t('about.innovators.program')}</p><Link className="primary-btn-one about-section-link" to="/partners">{t('about.innovators.link')}<ArrowIcon /></Link></div><figure className="about-innovators-art"><div className="about-innovators-image"><span className="about-innovators-label">{t('home.partners.eyebrow')}</span><img src={assets.partners.src} width={assets.partners.width} height={assets.partners.height} alt={t('home.partners.visual.alt')} loading="lazy" decoding="async" /></div><figcaption className="about-innovators-path"><span><span aria-hidden="true">{'{ }'}</span>{t('about.innovators.path.system')}</span><ArrowIcon /><strong lang="en" dir="ltr">ILogic</strong><ArrowIcon /><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="9" cy="7" r="3" /><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m2 10v-3a6 6 0 0 0-2-4" /></svg>{t('about.innovators.path.users')}</span></figcaption></figure></div>
+      <div className="container about-innovators-grid"><div className="about-innovators-copy"><SectionHeading eyebrow="about.innovators.eyebrow" title="about.innovators.title" id="about-innovators-title" /><p className="about-lead">{t('about.innovators.text')}</p><p>{t('about.innovators.program')}</p><Link className="primary-btn-one about-section-link" to="/partners">{t('about.innovators.link')}<ArrowIcon /></Link></div><figure className="about-innovators-art"><div className="about-innovators-image"><span className="about-innovators-label">{t('home.partners.eyebrow')}</span><img src={assets.partners.src} width={assets.partners.width} height={assets.partners.height} alt={t('home.partners.visual.alt')} loading="lazy" decoding="async" /></div><figcaption className="about-innovators-path"><span><span aria-hidden="true">{'{ }'}</span>{t('about.innovators.path.system')}</span><ArrowIcon /><strong lang="en" dir="ltr">ILogik</strong><ArrowIcon /><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="9" cy="7" r="3" /><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m2 10v-3a6 6 0 0 0-2-4" /></svg>{t('about.innovators.path.users')}</span></figcaption></figure></div>
     </section>
 
     <section className="about-section about-principles ab-bg" aria-labelledby="about-principles-title">

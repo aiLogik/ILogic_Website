@@ -20,6 +20,7 @@ const HomeOneLayout = ({ initialLegacyContent }) => {
     const isServices = ['/services','/servicePage'].includes(pathname.replace(/\/+$/, ''));
     const isProjects = ['/projects','/projectPage'].includes(pathname.replace(/\/+$/, ''));
     const isContact = pathname.replace(/\/+$/, '') === '/contact';
+    const isPricing = pathname.replace(/\/+$/, '') === '/pricing';
     const LegacyRoute = initialLegacyContent || LegacyContent;
 
 
@@ -55,10 +56,10 @@ const HomeOneLayout = ({ initialLegacyContent }) => {
     <MobileMenu isOpen={isMenuOpen} toggleMenu={toggleMenu}  />
     <SearchBar IsSearchOpen={IsSearchOpen} toggleSearch={toggleSearch} />
     <main data-client-rendered="true">
-        <Suspense fallback={<div className="route-loading" role="status">{t('home.loading')}</div>}>{isPartners || isAbout || isServices || isProjects || isContact ? <Outlet/> : <LegacyRoute><Outlet/></LegacyRoute>}<ScrollMotion /></Suspense>
+        <Suspense fallback={<div className="route-loading" role="status">{t('home.loading')}</div>}>{isPartners || isAbout || isServices || isProjects || isContact || isPricing ? <Outlet/> : <LegacyRoute><Outlet/></LegacyRoute>}<ScrollMotion /></Suspense>
     </main>
-    <Footer compact={isPartners || isAbout || isServices || isProjects || isContact} showCallout={!['/', '/partners', '/about', '/services', '/servicePage', '/projects', '/projectPage', '/contact'].includes(pathname.replace(/\/$/, '') || '/')} />
-    <FloatingWhatsApp hidden={isMenuOpen || IsSearchOpen} />
+    <Footer hidePendingLinks={isPricing} compact={isPartners || isAbout || isServices || isProjects || isContact || isPricing} showCallout={!['/', '/partners', '/about', '/services', '/servicePage', '/projects', '/projectPage', '/contact', '/pricing'].includes(pathname.replace(/\/$/, '') || '/')} />
+    <FloatingWhatsApp hidden={isMenuOpen || IsSearchOpen || isPricing} />
     </SocialLinksProvider>
   )
 }

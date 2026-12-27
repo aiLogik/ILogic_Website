@@ -3,7 +3,7 @@ import { useLocale } from '../i18n/useLocale';
 import BrandLogo from './BrandLogo';
 import { LocalizedLink as Link } from '../i18n/LocalizedLink';
 
-const Footer = ({ showCallout = true, compact = false }) => {
+const Footer = ({ showCallout = true, compact = false, hidePendingLinks = false }) => {
   const { t } = useLocale();
 
   return (
@@ -70,14 +70,14 @@ const Footer = ({ showCallout = true, compact = false }) => {
           <div className="row align-items-center">
             <div className="col-xl-6 col-md-5">
               <p className="text-lg-start">
-                © {new Date().getFullYear()} <span className="ab-white">{t("ILogic")}</span>{t(". All rights reserved.")}</p>
+                © {new Date().getFullYear()} <span className="ab-white">{t("ILogik")}</span>{t(". All rights reserved.")}</p>
             </div>
             <div className="col-xl-6 col-md-7">
               <div className="information text-center text-lg-end">
                 {/* TODO: Supply the real career and privacy destinations; preserve existing links until provided. */}
-                <Link to="#!">{t("Career")}</Link>
+                {!hidePendingLinks && <Link to="#!">{t("Career")}</Link>}
                 <Link to="/#faq">{t("our FAq")}</Link>
-                <Link to="#!">{t("privacy & policy")}</Link>
+                {!hidePendingLinks && <Link to="#!">{t("privacy & policy")}</Link>}
                 <Link to="/contact">{t("contact")}</Link>
               </div>
             </div>

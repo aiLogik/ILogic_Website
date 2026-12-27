@@ -1,8 +1,9 @@
 {
-  "name": "ilogic",
+  "name": "ilogik",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "vite",
     "predev": "node scripts/prepare-home-assets.mjs",
@@ -17,7 +18,10 @@
     "test:services": "node --test scripts/services.test.mjs",
     "test:projects": "node --test scripts/projects.test.mjs",
     "test:contact": "node --test scripts/contact.test.mjs",
-    "test:partners": "node --test scripts/partners.test.mjs scripts/partner-form.test.mjs"
+    "test:partners": "node --test scripts/partners.test.mjs scripts/partner-form.test.mjs",
+    "test:sales": "node --test scripts/sales.test.mjs scripts/sales-flow.test.mjs scripts/sales-confirmation.test.mjs scripts/project-assistant.test.mjs scripts/web-builder.test.mjs",
+    "test:pricing": "node --test scripts/web-builder.test.mjs scripts/pricing-page.test.mjs",
+    "sales:admin": "node scripts/sales-admin.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.0",

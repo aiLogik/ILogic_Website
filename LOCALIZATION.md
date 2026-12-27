@@ -1,4 +1,4 @@
-# ILogic — Arabic and English
+# ILogik — Arabic and English
 
 Arabic is the default. The header and mobile menu offer a language switcher. A visitor's choice is saved in browser storage. `?lang=ar` and `?lang=en` open an explicit language and take priority over that saved choice. Other query parameters and the current page remain intact when switching.
 
@@ -10,7 +10,7 @@ Use short, direct Arabic sentences. Translate the purpose of a heading or button
 
 ## Typography and direction
 
-The Arabic version uses **IBM Plex Sans Arabic**, self-hosted in `public/fonts/ibm-plex-sans-arabic/`, with its Open Font License included. The English typefaces and ILogic wordmark retain their established styling. `src/scss/_localization.scss` defines Arabic type sizes, line spacing, mirrored controls and responsive adjustments. Shared spacing utilities use logical inline properties.
+The Arabic version uses **IBM Plex Sans Arabic**, self-hosted in `public/fonts/ibm-plex-sans-arabic/`, with its Open Font License included. The English typefaces and ILogik wordmark retain their established styling. `src/scss/_localization.scss` defines Arabic type sizes, line spacing, mirrored controls and responsive adjustments. Shared spacing utilities use logical inline properties.
 
 The provider updates the document language, direction, title and description. Text animations keep complete letterforms intact; carousels remount with their new direction. Switching languages preserves form inputs.
 

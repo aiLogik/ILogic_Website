@@ -153,6 +153,6 @@ test('sector navigation loops and WhatsApp keeps the configured number and exact
     const url = new URL(sectorContact(base, lang, name));
     assert.equal(url.pathname, '/20103617857');
     assert.equal(url.searchParams.get('existing'), 'preserved');
-    assert.equal(url.searchParams.get('text'), lang === 'ar' ? `مرحبًا ILogic، أعمل في مجال ${name} وأرغب في استشارة بخصوص موقع أو نظام.` : `Hello ILogic, I work in ${name} and would like advice on a website or system.`);
+    assert.equal(url.searchParams.get('text'), lang === 'ar' ? `مرحبًا ILogik، أعمل في مجال ${name} وأرغب في استشارة بخصوص موقع أو نظام.` : `Hello ILogik, I work in ${name} and would like advice on a website or system.`);
   }
 });

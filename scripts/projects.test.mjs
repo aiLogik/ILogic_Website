@@ -5,6 +5,7 @@ import { createServer } from 'vite';
 import ar from '../src/i18n/projects.ar.json' with { type: 'json' };
 import en from '../src/i18n/projects.en.json' with { type: 'json' };
 import { buildProjectsMetadata } from '../src/seo/projectsSeo.js';
+import { PRODUCTION_URL } from '../src/seo/siteUrl.js';
 import { projects } from '../src/data/homeContent.js';
 import { menuItems, navigationCurrent } from '../src/data/navigation.js';
 import { translate } from '../src/i18n/locale.js';
@@ -15,7 +16,7 @@ test('projects copy, canonical and navigation are complete without publishing de
     for(const [key,value] of Object.entries(copy)) assert.equal(translate(key,language),value);
     const meta=buildProjectsMetadata(language);
     assert(meta.title.length<=60&&meta.description.length<=160);
-    assert.equal(meta.canonical,'https://ai-logika.web.app/projects'+(language==='en'?'?lang=en':''));
+    assert.equal(meta.canonical,PRODUCTION_URL+'projects'+(language==='en'?'?lang=en':''));
     assert(meta.schema['@graph'].some(item=>item['@type']==='CollectionPage'));
     assert(!meta.schema['@graph'].some(item=>['FAQPage','Offer','Review','AggregateRating'].includes(item['@type'])));
   }

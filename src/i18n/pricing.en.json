@@ -1,0 +1,473 @@
+{
+  "pricing.nav": "Packages",
+  "pricing.meta.title": "Packages | ILogik",
+  "pricing.meta.description": "Build a website estimate or compare ILogik service packages. All prices are demonstrations, not approved commercial rates.",
+  "pricing.title": "Packages",
+  "pricing.intro": "Choose a service and select what you need.",
+  "pricing.testMode": "Demo mode",
+  "pricing.demoNote": "Demo prices, not approved commercial rates.",
+  "pricing.details": "Package details",
+  "pricing.start": "Start with this package",
+  "pricing.includes": "What you get",
+  "pricing.excludes": "What’s not included",
+  "pricing.payment": "How payment works",
+  "pricing.deposit": "A {percent}% deposit of {amount} counts toward the final price. The balance is arranged by agreement.",
+  "pricing.next": "After we agree",
+  "pricing.help.title": "Not sure yet?",
+  "pricing.help.text": "Tell the assistant about your business to find a suitable package.",
+  "pricing.scopeNote": "Prices depend on the agreed scope.",
+  "pricing.loading": "Loading packages…",
+  "pricing.error": "Packages couldn’t load. Please try again.",
+  "pricing.retry": "Try again",
+  "pricing.empty": "No packages are available right now. You can still ask the assistant about your needs.",
+  "pricing.suggest": "I’m considering the {package} package. Help me check whether it fits my business.",
+  "pricing.landing.name": "Single page",
+  "pricing.landing.tagline": "A quick introduction to your business",
+  "pricing.landing.audience": "For a business that needs an introduction in one place.",
+  "pricing.landing.summary": [
+    "Introduce your business",
+    "Present your services",
+    "Share contact details"
+  ],
+  "pricing.landing.includes": [
+    "One page introducing your business, services and contact details.",
+    "The page language is defined in the agreed scope."
+  ],
+  "pricing.landing.excludes": [
+    "No appointment booking or online store.",
+    "No online payment integration."
+  ],
+  "pricing.landing.steps": [
+    "We agree on the page content and scope.",
+    "You share your business introduction, services and contact details.",
+    "We review the content together before the agreed work begins."
+  ],
+  "pricing.business.name": "Your website foundation",
+  "pricing.business.tagline": "A complete starting point, with additions you choose",
+  "pricing.business.audience": "For a business that needs to present its work and make contact easier.",
+  "pricing.business.summary": [
+    "Pages introducing your business and work",
+    "One language and FAQs",
+    "First year follows the subscription setting"
+  ],
+  "pricing.business.includes": [
+    "Home, About, Services, Work or Gallery, and Contact.",
+    "One language and a frequently asked questions section."
+  ],
+  "pricing.business.excludes": [
+    "Additional languages, a blog, booking and migration are separate additions.",
+    "Content writing, images and a logo are not included."
+  ],
+  "pricing.business.steps": [
+    "Tell us about your business.",
+    "We confirm the quote and deposit.",
+    "We start the agreed work."
+  ],
+  "pricing.store.name": "Online store",
+  "pricing.store.tagline": "Display your products and receive orders",
+  "pricing.store.audience": "For a business looking for online store.",
+  "pricing.store.summary": [
+    "Display products",
+    "Receive customer orders",
+    "Scope agreed with you"
+  ],
+  "pricing.store.includes": [
+    "Display your products and receive orders",
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.store.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.store.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "builder.language": "en",
+  "builder.title": "Build around what your business needs.",
+  "builder.intro": "Start with a complete foundation and add only what you need. See the price as you go.",
+  "builder.base.pages": "Introduce your business with Home, About, Services, Work or Gallery, and Contact pages.",
+  "builder.base.language": "One language and FAQs that help visitors understand your business.",
+  "builder.base.ownership": "You own the code after full payment. ILogik’s internal tools and templates are excluded from the transfer.",
+  "builder.base.annual": "Domain, hosting, an encrypted connection certificate and professional email are covered by the site subscription.",
+  "builder.addon.pages.label": "Pages",
+  "builder.addon.pages.explanation": "An extra page gives part of your business its own space. The cost of each page beyond the included allowance is shown.",
+  "builder.addon.languages.label": "Languages",
+  "builder.addon.languages.explanation": "This prepares the site for another language, including writing direction, switching and fonts. You provide written and translated content, or arrange it separately.",
+  "builder.addon.dynamicSections.label": "Editable sections",
+  "builder.addon.dynamicSections.explanation": "Update a section yourself through the control panel, such as your gallery or team. We update regular sections for you.",
+  "builder.addon.blog.label": "Blog",
+  "builder.addon.blog.explanation": "Give your business articles a place on the site. Writing the articles is separate from adding the blog.",
+  "builder.addon.legalPages.label": "Privacy and terms pages",
+  "builder.addon.legalPages.explanation": "Add a clear place for your privacy policy and terms. You supply the approved text for your business.",
+  "builder.addon.migration.label": "Existing website migration",
+  "builder.addon.migration.explanation": "We review your current site and identify the content to move. The final scope is confirmed with you before work starts.",
+  "builder.addon.bookingRequest.label": "Booking request form",
+  "builder.addon.bookingRequest.explanation": "A customer sends a booking request and you reply. The form does not confirm appointments automatically.",
+  "builder.booking.none": "No booking",
+  "builder.booking.full": "Full booking system",
+  "builder.booking.fullExplanation": "Customers see available times, book and receive an automatic confirmation. Pricing follows a free consultation because requirements vary by business.",
+  "builder.booking.consultationNote": "Full booking is excluded from the total and deposit; pricing follows consultation.",
+  "builder.comparison.regular": "Regular section: we update the content.",
+  "builder.comparison.dynamic": "Editable section: you update the content yourself.",
+  "builder.summary.total": "Implementation total",
+  "builder.summary.deposit": "Deposit now",
+  "builder.summary.annual": "Annual subscription from year two",
+  "builder.summary.preliminary": "Preliminary estimate. The final price follows scope agreement.",
+  "builder.annual.title": "The annual subscription, clearly",
+  "builder.annual.includes": "Domain, hosting, an encrypted connection certificate and professional email.",
+  "builder.annual.firstYearIncluded": "The first year is included.",
+  "builder.annual.firstYearSeparate": "The annual subscription is separate from the first year.",
+  "builder.annual.domain": "The domain is registered in your name, with renewal pricing stated from day one.",
+  "builder.security.title": "Website security, included from day one",
+  "builder.security.note": "No website is completely immune to attacks. We follow established practices and review them before handover.",
+  "builder.exclusions.title": "What the foundation does not include",
+  "builder.exclusions.items": [
+    "Additional languages",
+    "A blog",
+    "Booking",
+    "Existing website migration",
+    "Content writing, images and a logo"
+  ],
+  "builder.steps.title": "How we start",
+  "builder.steps.items": [
+    "Tell us about your business.",
+    "We confirm the quote and deposit.",
+    "We start the agreed work."
+  ],
+  "builder.start": "Start a conversation",
+  "builder.error.invalidQuantity": "Choose a whole number within the limits shown for each addition.",
+  "builder.error.unavailable": "We couldn’t calculate the estimate. Please try again.",
+  "pricing.storeStarter.name": "Starter store",
+  "pricing.storeStarter.tagline": "Up to 50 products with a cart and orders, without online payment integration",
+  "pricing.storeStarter.audience": "For a business looking for starter store.",
+  "pricing.storeStarter.summary": [
+    "Up to 50 products",
+    "Cart and order collection",
+    "No online payment integration"
+  ],
+  "pricing.storeStarter.includes": [
+    "Up to 50 products with a cart and orders, without online payment integration",
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.storeStarter.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.storeStarter.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.storePlus.name": "Bilingual store",
+  "pricing.storePlus.tagline": "Up to 200 products with order and inventory management",
+  "pricing.storePlus.audience": "For a business looking for bilingual store.",
+  "pricing.storePlus.summary": [
+    "Products in two languages",
+    "Up to 200 products",
+    "Orders and inventory"
+  ],
+  "pricing.storePlus.includes": [
+    "Up to 200 products with order and inventory management",
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.storePlus.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.storePlus.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.seoBasic.name": "Essential",
+  "pricing.seoBasic.tagline": "A starting point for your search visibility",
+  "pricing.seoBasic.audience": "For a business looking for essential.",
+  "pricing.seoBasic.summary": [
+    "Essential",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.seoBasic.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.seoBasic.excludes": [
+    "No specific search ranking is guaranteed.",
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.seoBasic.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.seoGrowth.name": "Growth",
+  "pricing.seoGrowth.tagline": "A search visibility scope agreed with you",
+  "pricing.seoGrowth.audience": "For a business looking for growth.",
+  "pricing.seoGrowth.summary": [
+    "Growth",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.seoGrowth.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.seoGrowth.excludes": [
+    "No specific search ranking is guaranteed.",
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.seoGrowth.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.seoAdvanced.name": "Advanced",
+  "pricing.seoAdvanced.tagline": "A search visibility scope for your business needs",
+  "pricing.seoAdvanced.audience": "For a business looking for advanced.",
+  "pricing.seoAdvanced.summary": [
+    "Advanced",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.seoAdvanced.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.seoAdvanced.excludes": [
+    "No specific search ranking is guaranteed.",
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.seoAdvanced.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.sysCrm.name": "Customer follow-up",
+  "pricing.sysCrm.tagline": "Keep customer follow-up in one place",
+  "pricing.sysCrm.audience": "For a business looking for customer follow-up.",
+  "pricing.sysCrm.summary": [
+    "Customer follow-up",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.sysCrm.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.sysCrm.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.sysCrm.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.sysBusiness.name": "Business management",
+  "pricing.sysBusiness.tagline": "Organize business management around your needs",
+  "pricing.sysBusiness.audience": "For a business looking for business management.",
+  "pricing.sysBusiness.summary": [
+    "Business management",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.sysBusiness.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.sysBusiness.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.sysBusiness.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.sysCustom.name": "Custom system",
+  "pricing.sysCustom.tagline": "A system scoped after reviewing your business",
+  "pricing.sysCustom.audience": "For a business looking for custom system.",
+  "pricing.sysCustom.summary": [
+    "Custom system",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.sysCustom.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.sysCustom.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.sysCustom.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.autoBasic.name": "Essential automation",
+  "pricing.autoBasic.tagline": "A starting point for repetitive tasks",
+  "pricing.autoBasic.audience": "For a business looking for essential automation.",
+  "pricing.autoBasic.summary": [
+    "Essential automation",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.autoBasic.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.autoBasic.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.autoBasic.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.autoAdvanced.name": "Advanced automation",
+  "pricing.autoAdvanced.tagline": "Organize recurring steps in your work",
+  "pricing.autoAdvanced.audience": "For a business looking for advanced automation.",
+  "pricing.autoAdvanced.summary": [
+    "Advanced automation",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.autoAdvanced.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.autoAdvanced.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.autoAdvanced.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.autoFull.name": "Extended automation",
+  "pricing.autoFull.tagline": "A broader scope shaped around your workflow",
+  "pricing.autoFull.audience": "For a business looking for extended automation.",
+  "pricing.autoFull.summary": [
+    "Extended automation",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.autoFull.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.autoFull.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.autoFull.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.secScan.name": "Essential review",
+  "pricing.secScan.tagline": "Understand your website security needs",
+  "pricing.secScan.audience": "For a business looking for essential review.",
+  "pricing.secScan.summary": [
+    "Essential review",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.secScan.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.secScan.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.secScan.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.secFix.name": "Review and remediation",
+  "pricing.secFix.tagline": "Review and remediation within an agreed scope",
+  "pricing.secFix.audience": "For a business looking for review and remediation.",
+  "pricing.secFix.summary": [
+    "Review and remediation",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.secFix.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.secFix.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.secFix.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.secMonthly.name": "Security follow-up",
+  "pricing.secMonthly.tagline": "Monthly follow-up on security needs",
+  "pricing.secMonthly.audience": "For a business looking for security follow-up.",
+  "pricing.secMonthly.summary": [
+    "Security follow-up",
+    "Scope shaped around your needs",
+    "Clear agreement before work starts"
+  ],
+  "pricing.secMonthly.includes": [
+    "We define the service scope with you before work starts.",
+    "Delivery details follow your business needs and the agreement."
+  ],
+  "pricing.secMonthly.excludes": [
+    "Work outside the agreed scope is discussed separately."
+  ],
+  "pricing.secMonthly.steps": [
+    "Tell us about your business and needs.",
+    "We confirm the scope and quote with you.",
+    "We start the agreed work."
+  ],
+  "pricing.tabs": "Services",
+  "pricing.service.web": "Websites",
+  "pricing.service.store": "Online stores",
+  "pricing.service.seo": "Search visibility",
+  "pricing.service.systems": "Business systems",
+  "pricing.service.automation": "Process automation",
+  "pricing.service.security": "Website and system security",
+  "pricing.monthly": "/ month",
+  "pricing.oneTime": "One-time payment",
+  "pricing.startingFrom": "From",
+  "pricing.close": "Close details",
+  "pricing.monthlyDeposit": "A {percent}% deposit of {amount} from the first month; the balance is arranged by agreement.",
+  "pricing.customPayment": "The price and deposit follow scope review and quote confirmation.",
+  "pricing.packageDraft": "I’m considering {package} for {service}. Help me check whether it fits my business.",
+  "builder.base.title": "Website foundation",
+  "builder.base.faq": "FAQs",
+  "builder.base.pagesCount": "{count} pages included",
+  "builder.base.languagesCount": "Included languages: {count}",
+  "builder.base.emailCount": "{count} professional email inboxes",
+  "builder.addons.title": "Optional additions",
+  "builder.addons.text": "Every addition has a visible cost, so the conversation starts with a clear estimate.",
+  "builder.minimum": "Minimum: {count}",
+  "builder.each": "{price} per addition",
+  "builder.eachOptional": "{price} per addition · optional",
+  "builder.hosting.titleIncluded": "Domain, hosting and SSL (free for the first year):",
+  "builder.hosting.titleSeparate": "Domain, hosting and SSL:",
+  "builder.hosting.description": "Includes the domain registration, hosting and encrypted connection certificate.",
+  "builder.hosting.renewal": "[Renews annually after the first year].",
+  "builder.hosting.renewalFirst": "[Renews annually].",
+  "builder.extraCost": "{count} extra × {price} = {total}",
+  "builder.included": "Included in the foundation",
+  "builder.notSelected": "Optional",
+  "builder.decrease": "Decrease {item}",
+  "builder.increase": "Increase {item}",
+  "builder.explain": "About {item}",
+  "builder.booking.title": "Booking",
+  "builder.booking.noneCost": "No extra cost",
+  "builder.booking.consultation": "After a free consultation",
+  "builder.summary.title": "Your estimate",
+  "builder.summary.annualFirst": "Annual subscription from year one",
+  "builder.summary.expand": "Show estimate",
+  "builder.summary.collapse": "Hide breakdown",
+  "builder.summary.updating": "Updating your estimate…",
+  "builder.annual.price": "The equivalent of {price} per year",
+  "builder.draft": "I’m considering a website with: {selection}. Preliminary total {total}, deposit {deposit}. I’d like to review the scope before confirming a quote.",
+  "builder.draft.item": "{item}: {count}"
+}

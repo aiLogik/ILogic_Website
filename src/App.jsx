@@ -1,10 +1,13 @@
 
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
 import { lazy, Suspense } from 'react';
 import HomeOneLayout from './components/HomeOneLayout';
 import ScrollToTop from './components/TopToLoad';
 import Loader from './components/Loader';
 import LocaleProvider from './i18n/LocaleProvider';
+import { useLocale } from './i18n/useLocale';
+import { localizedDestination } from './i18n/locale';
+import { pricingPageAvailable } from './data/siteFeatures.js';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const Home = lazy(() => import('./pages/Home'));
@@ -15,6 +18,7 @@ const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const TeamDetails = lazy(() => import('./pages/TeamDetails'));
 const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
 const Contact = lazy(() => import('./pages/Contact'));
+const PricingPage = pricingPageAvailable ? lazy(() => import('./pages/PricingPage')) : null;
 const BlogDetails = lazy(() => import('./pages/BlogDetails'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
 const ProjectPage = lazy(() => import('./pages/ProjectPage'));
@@ -23,21 +27,27 @@ const TeamPage = lazy(() => import('./pages/TeamPage'));
 const ErrorPage = lazy(() => import('./pages/ErrorPage'));
 const BlogClasic = lazy(() => import('./pages/BlogClasic'));
 
+function PricingUnavailable() {
+  const { language } = useLocale();
+  return <Navigate to={localizedDestination('/services', language)} replace />;
+}
+
 function RouteEnhancements() {
   const { pathname } = useLocation();
-  if (['', '/partners', '/about', '/services', '/servicePage', '/projects', '/projectPage', '/contact'].includes(pathname.replace(/\/+$/, ''))) return null;
+  if (['', '/partners', '/about', '/services', '/servicePage', '/projects', '/projectPage', '/contact', '/pricing'].includes(pathname.replace(/\/+$/, ''))) return null;
   return <Suspense fallback={null}><Animations /></Suspense>;
 }
 
 
 
-function App({ initialHome, initialPartners, initialAbout, initialServices, initialProjects, initialContact, initialLegacyContent }) {
+function App({ initialHome, initialPartners, initialAbout, initialServices, initialProjects, initialContact, initialPricing, initialLegacyContent }) {
   const HomeRoute = initialHome || Home;
   const PartnersRoute = initialPartners || PartnersPage;
   const AboutRoute = initialAbout || AboutPage;
   const ServicesRoute = initialServices || ServicePage;
   const ProjectsRoute = initialProjects || ProjectPage;
   const ContactRoute = initialContact || Contact;
+  const PricingRoute = initialPricing || PricingPage;
 
 
   return (
@@ -63,6 +73,7 @@ function App({ initialHome, initialPartners, initialAbout, initialServices, init
           <Route path='testimonialPage' element={<TestimonialPage/>}/>
           <Route path='teamPage' element={<TeamPage/>}/>
           <Route path='contact' element={<ContactRoute/>}/>
+          <Route path='pricing/*' element={pricingPageAvailable ? <PricingRoute/> : <PricingUnavailable/>}/>
           <Route path='blogDetails' element={<BlogDetails/>}/>
           <Route path='blogClasic' element={<BlogClasic/>}/>
           <Route path='errorPage' element={<ErrorPage/>}/>

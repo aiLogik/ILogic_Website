@@ -24,7 +24,7 @@ export function buildPartnersMetadata(language = 'ar', { socialLinks = [] } = {}
   const pageId = `${metadata.canonical}#webpage`;
   const breadcrumbId = `${metadata.canonical}#breadcrumb`;
   metadata.schema['@graph'].push(
-    { '@type':'WebSite', '@id':siteId, url:PRODUCTION_URL, name:'ILogic', publisher:{ '@id':`${PRODUCTION_URL}#organization` } },
+    { '@type':'WebSite', '@id':siteId, url:PRODUCTION_URL, name:'ILogik', publisher:{ '@id':`${PRODUCTION_URL}#organization` } },
     { '@type':'WebPage', '@id':pageId, url:metadata.canonical, name:metadata.title, description:metadata.description, inLanguage:language, isPartOf:{ '@id':siteId }, about:language === 'ar' ? 'برنامج الشركاء' : 'Partners program', breadcrumb:{ '@id':breadcrumbId } },
     { '@type':'BreadcrumbList', '@id':breadcrumbId, itemListElement:[
       { '@type':'ListItem', position:1, name:copy['partner.breadcrumb.home'], item:PRODUCTION_URL + (language === 'en' ? '?lang=en' : '') },

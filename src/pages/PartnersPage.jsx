@@ -6,6 +6,7 @@ import { IdentityBackdrop, ProcessOrbits } from '../components/home/IdentityElem
 import { partnerSteps, partnerCriteria, partnerOffers, partnerSystems, partnerFaq } from '../data/partnersContent';
 import PartnerApplicationForm from '../components/partners/PartnerApplicationForm';
 import { LocalizedLink as Link } from '../i18n/LocalizedLink';
+import VideoIntro from '../components/home/VideoIntro';
 
 function MarketDiagramGraphic({ vertical = false }) {
   const { t, language } = useLocale();
@@ -41,7 +42,7 @@ export default function PartnersPage() {
   const { t, language } = useLocale();
   const whatsapp = useSocialLinks().find(link => link.id === 'whatsapp');
   return <div className="ilogic-home ilogic-partners">
-    <section className="partner-hero identity-section ab-bg" aria-labelledby="partner-title"><IdentityBackdrop variant="hero" compact /><div className="container"><nav className="partner-breadcrumb" aria-label={t('partner.breadcrumb.label')}><ol><li><Link to="/">{t('partner.breadcrumb.home')}</Link></li><li aria-hidden="true">{language === 'ar' ? '←' : '→'}</li><li aria-current="page">{t('partner.breadcrumb.current')}</li></ol></nav><p className="ab-section-subtitle">{t('partner.hero.eyebrow')}</p><h1 id="partner-title">{t('partner.hero.title')}</h1><p className="partner-hero-intro">{t('partner.hero.text')}</p><div className="home-actions"><a href="#apply" className="primary-btn-one">{t('partner.apply.button')}<ArrowIcon /></a><a href="#how" className="primary-btn-one home-button-outline">{t('partner.hero.how')}<ArrowIcon /></a></div><MarketDiagram /></div></section>
+    <section className="partner-hero ab-bg has-page-video" aria-labelledby="partner-title"><VideoIntro page="partners"><nav className="partner-breadcrumb" aria-label={t('partner.breadcrumb.label')}><ol><li><Link to="/">{t('partner.breadcrumb.home')}</Link></li><li aria-hidden="true">{language === 'ar' ? '←' : '→'}</li><li aria-current="page">{t('partner.breadcrumb.current')}</li></ol></nav><p className="ab-section-subtitle">{t('partner.hero.eyebrow')}</p><h1 id="partner-title">{t('partner.hero.title')}</h1><p className="partner-hero-intro">{t('partner.hero.text')}</p><div className="home-actions"><a href="#apply" className="primary-btn-one">{t('partner.apply.button')}<ArrowIcon /></a><a href="#how" className="primary-btn-one home-button-outline">{t('partner.hero.how')}<ArrowIcon /></a></div></VideoIntro><div className="container page-intro-followup"><MarketDiagram /></div></section>
 
     <section id="why" className="identity-section ab-bg-dark pt-120 pb-120" aria-labelledby="why-title"><IdentityBackdrop variant="story" compact /><div className="container"><SectionHeading eyebrow="partner.why.eyebrow" title="partner.why.title" id="why-title" /><div className="partner-why-columns">{['you','us'].map(key => <div key={key}><h3>{t(`partner.why.${key}.title`)}</h3><p>{t(`partner.why.${key}.text`)}</p></div>)}</div><p className="partner-belief">{t('partner.why.closing')}</p></div></section>
 

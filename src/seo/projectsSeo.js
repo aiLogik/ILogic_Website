@@ -10,7 +10,7 @@ export function buildProjectsMetadata(language = 'ar', options = {}) {
   metadata.canonical = metadata.alternateBase + (language === 'en' ? '?lang=en' : '');
   const siteId = `${PRODUCTION_URL}#website`, breadcrumbId = `${metadata.canonical}#breadcrumb`;
   metadata.schema['@graph'] = [metadata.schema['@graph'][0],
-    { '@type': 'WebSite', '@id': siteId, url: PRODUCTION_URL, name: 'ILogic', publisher: { '@id': `${PRODUCTION_URL}#organization` } },
+    { '@type': 'WebSite', '@id': siteId, url: PRODUCTION_URL, name: 'ILogik', publisher: { '@id': `${PRODUCTION_URL}#organization` } },
     { '@type': 'CollectionPage', '@id': `${metadata.canonical}#webpage`, url: metadata.canonical, name: metadata.title, description: metadata.description, inLanguage: language, isPartOf: { '@id': siteId }, breadcrumb: { '@id': breadcrumbId } },
     { '@type': 'BreadcrumbList', '@id': breadcrumbId, itemListElement: [
       { '@type': 'ListItem', position: 1, name: copy['projects.home'], item: PRODUCTION_URL + (language === 'en' ? '?lang=en' : '') },

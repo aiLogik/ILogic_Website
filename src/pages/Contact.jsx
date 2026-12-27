@@ -8,6 +8,7 @@ import { ArrowIcon } from '../components/home/BrandElements';
 import { serviceCatalog } from '../data/servicesContent';
 import { sectors } from '../data/homeSectors';
 import { contactLocation, contactWhatsAppNumber, validateContactField, composeContactMessage, contactWhatsAppUrl } from '../data/contactDetails';
+import VideoIntro from '../components/home/VideoIntro';
 
 function ContactIcon({ pin = false }) {
   return <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{pin ? <><path d="M26 13c0 8-10 16-10 16S6 21 6 13a10 10 0 1 1 20 0Z" /><circle cx="16" cy="13" r="3.5" /></> : <><path d="M27 15a11 11 0 0 1-16 10L5 27l2-6A11 11 0 1 1 27 15Z" /><path d="M10 14h12m-12 5h7" /></>}</svg>;
@@ -20,7 +21,9 @@ export default function Contact() {
   const phone = contactWhatsAppNumber(whatsapp?.url);
   const service = serviceCatalog.find(item => item.key === search.get('service'));
   const sector = sectors.find(item => item.slug === search.get('sector'));
-  const topic = service ? t(`services.${service.key}.title`) : sector ? t(`home.sectors.${sector.slug}.name`) : '';
+  const selectedTopic = service ? t(`services.${service.key}.title`) : sector ? t(`home.sectors.${sector.slug}.name`) : '';
+  const estimate = search.get('request') === 'estimate';
+  const topic = [estimate ? t('contact.form.estimate') : '', selectedTopic].filter(Boolean).join(' — ');
   const form = useRef(null);
   const [values,setValues] = useState({name:'',email:'',message:''});
   const [errors,setErrors] = useState({});
@@ -42,10 +45,10 @@ export default function Contact() {
   const inputProps = name => ({name,id:`contact-${name}`,value:values[name],onChange:change,onBlur:()=>setErrors(current=>({...current,[name]:validateContactField(name,values[name])})), 'aria-invalid':!!errors[name], 'aria-describedby':[name==='message'?'contact-message-hint':'',errors[name]?`contact-${name}-error`:''].filter(Boolean).join(' ')||undefined});
   const error = name => errors[name]&&<p className="contact-field-error" id={`contact-${name}-error`}>{t(errors[name])}</p>;
   return <div className="ilogic-home ilogic-contact">
-    <section className="contact-hero" aria-labelledby="contact-title"><div className="container">
+    <section className="contact-hero has-page-video" aria-labelledby="contact-title"><VideoIntro page="contact">
       <nav className="contact-breadcrumb" aria-label={t('contact.breadcrumb')}><ol><li><Link to="/">{t('contact.home')}</Link></li><li aria-hidden="true">{language==='ar'?'←':'→'}</li><li aria-current="page">{t('contact.title')}</li></ol></nav>
       <div className="contact-intro"><div><p className="ab-section-subtitle">{t('contact.hero.eyebrow')}</p><h1 id="contact-title">{t('contact.hero.title')}<span>{t('contact.hero.highlight')}</span></h1></div><p>{t('contact.hero.text')}</p></div>
-    </div></section>
+    </VideoIntro></section>
     <section className="contact-main" aria-labelledby="contact-details-title"><div className="container contact-layout">
       <div className="contact-details"><h2 className="visually-hidden" id="contact-details-title">{t('contact.details.title')}</h2>
         <article className="contact-whatsapp-card"><div className="contact-card-top"><span className="contact-icon"><ContactIcon /></span><h3>{t('contact.whatsapp.title')}</h3></div><p>{t('contact.whatsapp.text')}</p><p className="contact-number"><bdi dir="ltr">{phone||'\u00a0'}</bdi></p>{whatsapp?<a className="primary-btn-one" href={whatsapp.url} target="_blank" rel="noopener noreferrer">{t('contact.whatsapp.button')}<ArrowIcon /></a>:<span className="contact-link-pending">{t('contact.whatsapp.button')}</span>}</article>

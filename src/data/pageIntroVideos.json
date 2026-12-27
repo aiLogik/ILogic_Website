@@ -1,0 +1,38 @@
+{
+  "about": {
+    "source": "/videos/page-intros/about-source.mp4",
+    "desktop": "/videos/page-intros/about-desktop.mp4",
+    "mobile": "/videos/page-intros/about-mobile.mp4",
+    "poster": "/images/page-intros/about-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10
+  },
+  "services": {
+    "source": "/videos/page-intros/services-source.mp4",
+    "desktop": "/videos/page-intros/services-desktop.mp4",
+    "mobile": "/videos/page-intros/services-mobile.mp4",
+    "poster": "/images/page-intros/services-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10
+  },
+  "partners": {
+    "source": "/videos/page-intros/partners-source.mp4",
+    "desktop": "/videos/page-intros/partners-desktop.mp4",
+    "mobile": "/videos/page-intros/partners-mobile.mp4",
+    "poster": "/images/page-intros/partners-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10
+  },
+  "contact": {
+    "source": "/videos/page-intros/contact-source.mp4",
+    "desktop": "/videos/page-intros/contact-desktop.mp4",
+    "mobile": "/videos/page-intros/contact-mobile.mp4",
+    "poster": "/images/page-intros/contact-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10
+  }
+}

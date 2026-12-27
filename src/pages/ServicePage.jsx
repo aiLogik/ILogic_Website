@@ -6,6 +6,7 @@ import SectorIcon from '../components/home/SectorIcon';
 import { sectors } from '../data/homeSectors';
 import { serviceCatalog, serviceProjects, securityPrinciples } from '../data/servicesContent';
 import LogicScene from '../components/home/LogicScene';
+import VideoIntro from '../components/home/VideoIntro';
 
 function ServiceCard({ service }) {
   const { t } = useLocale();
@@ -22,12 +23,11 @@ export default function ServicePage() {
   const { t, language } = useLocale();
   const whatsapp = useSocialLinks().find(link => link.id === 'whatsapp');
   return <div className="ilogic-home ilogic-services">
-    <section className="services-hero" aria-labelledby="services-title"><div className="container">
+    <section className="services-hero has-page-video" aria-labelledby="services-title"><VideoIntro page="services">
       <nav className="services-breadcrumb" aria-label={t('services.breadcrumb.label')}><ol><li><Link to="/">{t('services.breadcrumb.home')}</Link></li><li aria-hidden="true">{language === 'ar' ? '←' : '→'}</li><li aria-current="page">{t('services.breadcrumb.current')}</li></ol></nav>
       <div className="services-hero-grid"><div><p className="ab-section-subtitle">{t('services.hero.eyebrow')}</p><h1 id="services-title">{t('services.hero.title')}<span>{t('services.hero.highlight')}</span></h1><p className="services-lead">{t('services.hero.text')}</p><div className="home-actions"><a className="primary-btn-one" href="#services-catalog">{t('services.hero.explore')}<ArrowIcon /></a><Link className="home-text-link" to="/contact#contact-form">{t('services.hero.contact')}<ArrowIcon /></Link></div></div>
-        <LogicScene />
       </div>
-    </div></section>
+    </VideoIntro><div className="container page-intro-followup"><LogicScene /></div></section>
 
     <section id="services-catalog" aria-labelledby="services-catalog-title"><div className="container"><div className="services-heading-row"><SectionHeading eyebrow="services.catalog.eyebrow" title="services.catalog.title" id="services-catalog-title" /><p>{t('services.catalog.text')}</p></div><div className="services-catalog-grid">{serviceCatalog.map(service => <ServiceCard key={service.key} service={service} />)}</div></div></section>
 

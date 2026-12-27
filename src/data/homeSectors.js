@@ -22,8 +22,8 @@ export function sectorContact(baseUrl, language, name) {
   if (!baseUrl) return undefined;
   const url = new URL(baseUrl);
   const text = language === 'en'
-    ? name ? `Hello ILogic, I work in ${name} and would like advice on a website or system.` : 'Hello ILogic, I would like advice on a website or system for my field.'
-    : name ? `مرحبًا ILogic، أعمل في مجال ${name} وأرغب في استشارة بخصوص موقع أو نظام.` : 'مرحبًا ILogic، أرغب في استشارة بخصوص موقع أو نظام لمجالي.';
+    ? name ? `Hello ILogik, I work in ${name} and would like advice on a website or system.` : 'Hello ILogik, I would like advice on a website or system for my field.'
+    : name ? `مرحبًا ILogik، أعمل في مجال ${name} وأرغب في استشارة بخصوص موقع أو نظام.` : 'مرحبًا ILogik، أرغب في استشارة بخصوص موقع أو نظام لمجالي.';
   url.searchParams.set('text', text);
   return url.href;
 }

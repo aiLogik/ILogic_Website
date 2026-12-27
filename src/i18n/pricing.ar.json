@@ -1,0 +1,473 @@
+{
+  "pricing.nav": "الباقات",
+  "pricing.meta.title": "الباقات | ILogik",
+  "pricing.meta.description": "ركّب موقعك واحسب الإضافات والعربون، أو قارن باقات خدمات ILogik. كل الأسعار تجريبية وغير معتمدة تجاريًا.",
+  "pricing.title": "الباقات",
+  "pricing.intro": "اختار الخدمة، وحدّد اللي محتاجه.",
+  "pricing.testMode": "وضع الاختبار",
+  "pricing.demoNote": "الأسعار تجريبية وغير معتمدة تجاريًا.",
+  "pricing.details": "تفاصيل الباقة",
+  "pricing.start": "ابدأ بهذه الباقة",
+  "pricing.includes": "ماذا تحصل عليه",
+  "pricing.excludes": "ما لا تشمله الباقة",
+  "pricing.payment": "كيف يتم الدفع",
+  "pricing.deposit": "عربون {percent}٪ بقيمة {amount} يُحسب من السعر النهائي، والباقي حسب الاتفاق.",
+  "pricing.next": "ماذا بعد الاتفاق",
+  "pricing.help.title": "مش متأكد؟",
+  "pricing.help.text": "احكي للمساعد عن نشاطك ويرشح لك الأنسب.",
+  "pricing.scopeNote": "الأسعار تعتمد على النطاق المتفق عليه.",
+  "pricing.loading": "جارٍ تحميل الباقات…",
+  "pricing.error": "تعذّر تحميل الباقات. جرّب مرة ثانية.",
+  "pricing.retry": "إعادة المحاولة",
+  "pricing.empty": "لا توجد باقات متاحة حاليًا. تقدر تسأل المساعد عن احتياجك.",
+  "pricing.suggest": "أفكر في باقة {package}، وساعدني أعرف لو مناسبة لنشاطي.",
+  "pricing.landing.name": "صفحة واحدة",
+  "pricing.landing.tagline": "تعريف سريع بنشاطك",
+  "pricing.landing.audience": "لنشاط محتاج يعرّف بنفسه في مكان واحد.",
+  "pricing.landing.summary": [
+    "تعريف بنشاطك",
+    "عرض خدماتك",
+    "معلومات التواصل"
+  ],
+  "pricing.landing.includes": [
+    "صفحة واحدة للتعريف بنشاطك وخدماتك وطرق التواصل.",
+    "لغة العرض تُحدَّد ضمن النطاق المتفق عليه."
+  ],
+  "pricing.landing.excludes": [
+    "لا تشمل حجز مواعيد أو متجرًا إلكترونيًا.",
+    "لا تشمل ربط دفع إلكتروني."
+  ],
+  "pricing.landing.steps": [
+    "نتفق على محتوى الصفحة ونطاقها.",
+    "ترسل نبذة النشاط والخدمات وبيانات التواصل.",
+    "نراجع معك المحتوى قبل بدء العمل المتفق عليه."
+  ],
+  "pricing.business.name": "أساس موقعك",
+  "pricing.business.tagline": "موقع كامل، وإضافات تختارها أنت",
+  "pricing.business.audience": "لنشاط محتاج يعرض شغله ويخلّي التواصل معاه أسهل.",
+  "pricing.business.summary": [
+    "صفحات تعرّف بنشاطك وشغلك",
+    "لغة واحدة وأسئلة شائعة",
+    "السنة الأولى حسب إعداد الاشتراك"
+  ],
+  "pricing.business.includes": [
+    "الرئيسية، من نحن، الخدمات، الأعمال أو المعرض، وتواصل.",
+    "لغة واحدة وقسم للأسئلة الشائعة."
+  ],
+  "pricing.business.excludes": [
+    "اللغات الإضافية والمدونة والحجز ونقل موقع قديم إضافات منفصلة.",
+    "كتابة المحتوى والصور واللوجو غير مشمولة."
+  ],
+  "pricing.business.steps": [
+    "تحكي لنا عن نشاطك.",
+    "نؤكد العرض ونحدد العربون.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.store.name": "متجر إلكتروني",
+  "pricing.store.tagline": "عرض منتجاتك واستلام الطلبات",
+  "pricing.store.audience": "لنشاط محتاج عرض منتجاتك واستلام الطلبات.",
+  "pricing.store.summary": [
+    "عرض المنتجات",
+    "استلام طلبات العملاء",
+    "نطاق نتفق عليه معك"
+  ],
+  "pricing.store.includes": [
+    "عرض منتجاتك واستلام الطلبات",
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.store.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.store.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "builder.language": "ar",
+  "builder.title": "ركّب موقعك على قد احتياجك.",
+  "builder.intro": "ابدأ بأساس كامل لا يقل عنه أي موقع، وأضف فقط ما تحتاجه. السعر يظهر أمامك أولًا بأول.",
+  "builder.base.pages": "صفحات تعرّف بنشاطك: الرئيسية، من نحن، الخدمات، الأعمال أو المعرض، وتواصل.",
+  "builder.base.language": "لغة واحدة، وأسئلة شائعة تساعد زوّارك يفهموا نشاطك.",
+  "builder.base.ownership": "الكود ملكك بعد السداد الكامل. أدوات ILogik الداخلية وقوالبها لا تُنقل.",
+  "builder.base.annual": "الدومين والاستضافة وشهادة الاتصال المشفّر والبريد الاحترافي ضمن اشتراك الموقع.",
+  "builder.addon.pages.label": "الصفحات",
+  "builder.addon.pages.explanation": "كل صفحة زيادة تساعدك تعرض جزء من شغلك بوضوح. تكلفة كل صفحة فوق المشمول بتظهر قدامك.",
+  "builder.addon.languages.label": "اللغات",
+  "builder.addon.languages.explanation": "الإضافة تجهّز الموقع للغة جديدة باتجاه الكتابة والتبديل والخطوط. كتابة وترجمة المحتوى عليك أو بسعر منفصل.",
+  "builder.addon.dynamicSections.label": "أقسام ديناميكية",
+  "builder.addon.dynamicSections.explanation": "قسم تعدّله بنفسك من لوحة التحكم دون الرجوع لنا، مثل معرض الأعمال أو الفريق. القسم العادي نعدّله نحن.",
+  "builder.addon.blog.label": "مدونة",
+  "builder.addon.blog.explanation": "مكان تجمع فيه مقالات نشاطك. إضافتها منفصلة عن كتابة محتوى المقالات.",
+  "builder.addon.legalPages.label": "صفحات الخصوصية والشروط",
+  "builder.addon.legalPages.explanation": "تضيف مكانًا واضحًا لسياسة الخصوصية والشروط. توفّر أنت النصوص المعتمدة لنشاطك.",
+  "builder.addon.migration.label": "نقل موقع قديم",
+  "builder.addon.migration.explanation": "نراجع موقعك الحالي ونحدد المحتوى المطلوب نقله. النطاق النهائي يتأكد معك قبل البدء.",
+  "builder.addon.bookingRequest.label": "نموذج طلب حجز",
+  "builder.addon.bookingRequest.explanation": "العميل يرسل طلب حجز وأنت تردّ عليه. النموذج لا يؤكد المواعيد تلقائيًا.",
+  "builder.booking.none": "بدون حجز",
+  "builder.booking.full": "نظام حجز كامل",
+  "builder.booking.fullExplanation": "العميل يرى المواعيد المتاحة ويحجز ويصله تأكيد تلقائي. السعر يتحدد بعد استشارة مجانية لأن التفاصيل بتختلف حسب نشاطك.",
+  "builder.booking.consultationNote": "نظام الحجز الكامل خارج الإجمالي والعربون، وسعره يتحدد بعد الاستشارة.",
+  "builder.comparison.regular": "قسم عادي: نعدّل محتواه نحن.",
+  "builder.comparison.dynamic": "قسم ديناميكي: تعدّل محتواه بنفسك.",
+  "builder.summary.total": "إجمالي التنفيذ",
+  "builder.summary.deposit": "العربون الآن",
+  "builder.summary.annual": "الاشتراك السنوي من السنة الثانية",
+  "builder.summary.preliminary": "تقدير مبدئي، السعر النهائي بعد تحديد النطاق.",
+  "builder.annual.title": "الاشتراك السنوي بوضوح",
+  "builder.annual.includes": "دومين، استضافة، شهادة اتصال مشفّر، وبريد احترافي.",
+  "builder.annual.firstYearIncluded": "السنة الأولى مشمولة.",
+  "builder.annual.firstYearSeparate": "الاشتراك السنوي منفصل من السنة الأولى.",
+  "builder.annual.domain": "الدومين يُسجّل باسمك أنت، وسعر التجديد معلن من اليوم الأول.",
+  "builder.security.title": "موقعك متأمن من أول يوم، ضمن السعر",
+  "builder.security.note": "لا يوجد موقع محصّن بنسبة 100٪، لكننا نبني بالممارسات المتعارف عليها ونراجعها قبل التسليم.",
+  "builder.exclusions.title": "ماذا لا تشمله الباقة الأساسية",
+  "builder.exclusions.items": [
+    "لغات إضافية",
+    "مدونة",
+    "حجز",
+    "نقل موقع قديم",
+    "كتابة المحتوى والصور واللوجو"
+  ],
+  "builder.steps.title": "كيف نبدأ",
+  "builder.steps.items": [
+    "تحكي لنا عن نشاطك.",
+    "نؤكد العرض ونحدد العربون.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "builder.start": "ابدأ المحادثة",
+  "builder.error.invalidQuantity": "اختَر عددًا صحيحًا داخل الحدود الموضحة لكل إضافة.",
+  "builder.error.unavailable": "تعذّر حساب التقدير. جرّب مرة ثانية.",
+  "pricing.storeStarter.name": "متجر مبدئي",
+  "pricing.storeStarter.tagline": "حتى 50 منتجًا مع سلة وطلبات، دون ربط دفع إلكتروني",
+  "pricing.storeStarter.audience": "لنشاط محتاج حتى 50 منتجًا مع سلة وطلبات، دون ربط دفع إلكتروني.",
+  "pricing.storeStarter.summary": [
+    "حتى 50 منتجًا",
+    "سلة واستلام الطلبات",
+    "دون ربط دفع إلكتروني"
+  ],
+  "pricing.storeStarter.includes": [
+    "حتى 50 منتجًا مع سلة وطلبات، دون ربط دفع إلكتروني",
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.storeStarter.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.storeStarter.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.storePlus.name": "متجر بلغتين",
+  "pricing.storePlus.tagline": "حتى 200 منتج مع إدارة الطلبات والمخزون",
+  "pricing.storePlus.audience": "لنشاط محتاج حتى 200 منتج مع إدارة الطلبات والمخزون.",
+  "pricing.storePlus.summary": [
+    "عرض المنتجات بلغتين",
+    "حتى 200 منتج",
+    "إدارة الطلبات والمخزون"
+  ],
+  "pricing.storePlus.includes": [
+    "حتى 200 منتج مع إدارة الطلبات والمخزون",
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.storePlus.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.storePlus.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.seoBasic.name": "أساسي",
+  "pricing.seoBasic.tagline": "بداية لتحسين ظهور نشاطك",
+  "pricing.seoBasic.audience": "لنشاط محتاج بداية لتحسين ظهور نشاطك.",
+  "pricing.seoBasic.summary": [
+    "أساسي",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.seoBasic.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.seoBasic.excludes": [
+    "لا نضمن ترتيبًا محددًا في نتائج البحث.",
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.seoBasic.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.seoGrowth.name": "نمو",
+  "pricing.seoGrowth.tagline": "نطاق تحسين ظهور نتفق عليه معك",
+  "pricing.seoGrowth.audience": "لنشاط محتاج تحسين ظهور نتفق عليه معك.",
+  "pricing.seoGrowth.summary": [
+    "نمو",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.seoGrowth.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.seoGrowth.excludes": [
+    "لا نضمن ترتيبًا محددًا في نتائج البحث.",
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.seoGrowth.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.seoAdvanced.name": "متقدم",
+  "pricing.seoAdvanced.tagline": "نطاق يناسب احتياج نشاطك في البحث",
+  "pricing.seoAdvanced.audience": "لنشاط محتاج يناسب احتياج نشاطك في البحث.",
+  "pricing.seoAdvanced.summary": [
+    "متقدم",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.seoAdvanced.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.seoAdvanced.excludes": [
+    "لا نضمن ترتيبًا محددًا في نتائج البحث.",
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.seoAdvanced.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.sysCrm.name": "متابعة العملاء",
+  "pricing.sysCrm.tagline": "متابعة العملاء في مكان واحد",
+  "pricing.sysCrm.audience": "لنشاط محتاج متابعة العملاء في مكان واحد.",
+  "pricing.sysCrm.summary": [
+    "متابعة العملاء",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.sysCrm.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.sysCrm.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.sysCrm.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.sysBusiness.name": "إدارة متكاملة",
+  "pricing.sysBusiness.tagline": "تنظيم إدارة شغلك حسب احتياجك",
+  "pricing.sysBusiness.audience": "لنشاط محتاج تنظيم إدارة شغلك حسب احتياجك.",
+  "pricing.sysBusiness.summary": [
+    "إدارة متكاملة",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.sysBusiness.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.sysBusiness.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.sysBusiness.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.sysCustom.name": "نظام مخصص",
+  "pricing.sysCustom.tagline": "نظام يتحدد نطاقه بعد دراسة نشاطك",
+  "pricing.sysCustom.audience": "لنشاط محتاج نظام يتحدد نطاقه بعد دراسة نشاطك.",
+  "pricing.sysCustom.summary": [
+    "نظام مخصص",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.sysCustom.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.sysCustom.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.sysCustom.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.autoBasic.name": "أتمتة أساسية",
+  "pricing.autoBasic.tagline": "بداية لتقليل المهام المتكررة",
+  "pricing.autoBasic.audience": "لنشاط محتاج بداية لتقليل المهام المتكررة.",
+  "pricing.autoBasic.summary": [
+    "أتمتة أساسية",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.autoBasic.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.autoBasic.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.autoBasic.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.autoAdvanced.name": "أتمتة متقدمة",
+  "pricing.autoAdvanced.tagline": "تنظيم خطوات العمل المتكررة",
+  "pricing.autoAdvanced.audience": "لنشاط محتاج تنظيم خطوات العمل المتكررة.",
+  "pricing.autoAdvanced.summary": [
+    "أتمتة متقدمة",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.autoAdvanced.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.autoAdvanced.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.autoAdvanced.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.autoFull.name": "أتمتة شاملة",
+  "pricing.autoFull.tagline": "نطاق أوسع نحدده حسب سير شغلك",
+  "pricing.autoFull.audience": "لنشاط محتاج أوسع نحدده حسب سير شغلك.",
+  "pricing.autoFull.summary": [
+    "أتمتة شاملة",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.autoFull.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.autoFull.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.autoFull.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.secScan.name": "فحص أساسي",
+  "pricing.secScan.tagline": "فهم احتياج موقعك للأمان",
+  "pricing.secScan.audience": "لنشاط محتاج فهم احتياج موقعك للأمان.",
+  "pricing.secScan.summary": [
+    "فحص أساسي",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.secScan.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.secScan.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.secScan.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.secFix.name": "فحص ومعالجة",
+  "pricing.secFix.tagline": "فحص ومعالجة ضمن نطاق متفق عليه",
+  "pricing.secFix.audience": "لنشاط محتاج فحص ومعالجة ضمن نطاق متفق عليه.",
+  "pricing.secFix.summary": [
+    "فحص ومعالجة",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.secFix.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.secFix.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.secFix.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.secMonthly.name": "حماية ومتابعة",
+  "pricing.secMonthly.tagline": "متابعة احتياجات الأمان باشتراك شهري",
+  "pricing.secMonthly.audience": "لنشاط محتاج متابعة احتياجات الأمان باشتراك شهري.",
+  "pricing.secMonthly.summary": [
+    "حماية ومتابعة",
+    "نطاق حسب احتياج نشاطك",
+    "اتفاق واضح قبل البدء"
+  ],
+  "pricing.secMonthly.includes": [
+    "نحدد معك نطاق الخدمة قبل البدء.",
+    "تفاصيل التنفيذ حسب احتياج نشاطك والاتفاق."
+  ],
+  "pricing.secMonthly.excludes": [
+    "أي أعمال خارج النطاق المتفق عليه تُناقش بشكل منفصل."
+  ],
+  "pricing.secMonthly.steps": [
+    "تحكي لنا عن نشاطك وما تحتاجه.",
+    "نؤكد معك النطاق والعرض.",
+    "نبدأ الشغل المتفق عليه."
+  ],
+  "pricing.tabs": "الخدمات",
+  "pricing.service.web": "المواقع الإلكترونية",
+  "pricing.service.store": "المتاجر الإلكترونية",
+  "pricing.service.seo": "تحسين الظهور في البحث",
+  "pricing.service.systems": "أنظمة إدارة الأعمال",
+  "pricing.service.automation": "أتمتة العمليات",
+  "pricing.service.security": "أمان المواقع والأنظمة",
+  "pricing.monthly": "/ شهر",
+  "pricing.oneTime": "دفع لمرة واحدة",
+  "pricing.startingFrom": "يبدأ من",
+  "pricing.close": "إغلاق التفاصيل",
+  "pricing.monthlyDeposit": "عربون {percent}٪ من أول شهر بقيمة {amount}، والباقي حسب الاتفاق.",
+  "pricing.customPayment": "السعر والعربون يتحددان بعد دراسة النطاق وتأكيد العرض.",
+  "pricing.packageDraft": "أفكر في باقة {package} لخدمة {service}. ساعدني أراجع لو مناسبة لنشاطي.",
+  "builder.base.title": "أساس الموقع",
+  "builder.base.faq": "أسئلة شائعة",
+  "builder.base.pagesCount": "{count} صفحات مشمولة",
+  "builder.base.languagesCount": "اللغات المشمولة: {count}",
+  "builder.base.emailCount": "{count} صناديق بريد احترافي",
+  "builder.addons.title": "الإضافات الاختيارية",
+  "builder.addons.text": "كل إضافة تكلفتها واضحة، من غير مفاجآت في آخر المحادثة.",
+  "builder.minimum": "الحد الأدنى: {count}",
+  "builder.each": "{price} لكل إضافة",
+  "builder.eachOptional": "{price} للإضافة · اختياري",
+  "builder.hosting.titleIncluded": "الدومين والاستضافة وشهادة SSL (مجانًا للسنة الأولى):",
+  "builder.hosting.titleSeparate": "الدومين والاستضافة وشهادة SSL:",
+  "builder.hosting.description": "تشمل حجز اسم الموقع والاستضافة وشهادة الأمان المشفرة.",
+  "builder.hosting.renewal": "[تجدد سنويًا بعد أول سنة].",
+  "builder.hosting.renewalFirst": "[اشتراك يتجدد سنويًا].",
+  "builder.extraCost": "{count} إضافية × {price} = {total}",
+  "builder.included": "ضمن الأساس",
+  "builder.notSelected": "اختياري",
+  "builder.decrease": "تقليل {item}",
+  "builder.increase": "زيادة {item}",
+  "builder.explain": "شرح {item}",
+  "builder.booking.title": "الحجز",
+  "builder.booking.noneCost": "بدون تكلفة إضافية",
+  "builder.booking.consultation": "بعد استشارة مجانية",
+  "builder.summary.title": "ملخص اختيارك",
+  "builder.summary.annualFirst": "الاشتراك السنوي من السنة الأولى",
+  "builder.summary.expand": "عرض الملخص",
+  "builder.summary.collapse": "إخفاء التفاصيل",
+  "builder.summary.updating": "جارٍ تحديث التقدير…",
+  "builder.annual.price": "ما يعادل {price} سنويًا",
+  "builder.draft": "أفكر في موقع بالمواصفات دي: {selection}. التقدير المبدئي {total} والعربون {deposit}. محتاج أراجع النطاق قبل تأكيد العرض.",
+  "builder.draft.item": "{item}: {count}"
+}

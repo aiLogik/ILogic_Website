@@ -13,8 +13,10 @@ import projectsArabic from './projects.ar.json' with { type: 'json' };
 import projectsEnglish from './projects.en.json' with { type: 'json' };
 import contactArabic from './contact.ar.json' with { type: 'json' };
 import contactEnglish from './contact.en.json' with { type: 'json' };
+import pricingArabic from './pricing.ar.json' with { type: 'json' };
+import pricingEnglish from './pricing.en.json' with { type: 'json' };
 
-const homepage = { ar: { ...homepageArabic, ...partnersArabic, ...partnerFormArabic, ...aboutArabic, ...servicesArabic, ...projectsArabic, ...contactArabic }, en: { ...homepageEnglish, ...partnersEnglish, ...partnerFormEnglish, ...aboutEnglish, ...servicesEnglish, ...projectsEnglish, ...contactEnglish } };
+const homepage = { ar: { ...homepageArabic, ...partnersArabic, ...partnerFormArabic, ...aboutArabic, ...servicesArabic, ...projectsArabic, ...contactArabic, ...pricingArabic }, en: { ...homepageEnglish, ...partnersEnglish, ...partnerFormEnglish, ...aboutEnglish, ...servicesEnglish, ...projectsEnglish, ...contactEnglish, ...pricingEnglish } };
 
 export const LANGUAGE_STORAGE_KEY = 'ilogic-language';
 export const isLanguage = (value) => value === 'ar' || value === 'en';
@@ -26,7 +28,7 @@ const missingKeyWarnings = new Set();
 
 export function translate(value, language) {
   if (typeof value === 'string' && homepage[language]?.[value] !== undefined) return homepage[language][value];
-  if (import.meta.env?.DEV && typeof value === 'string' && /^(?:home|partner|partnerForm|about|services|projects|contact)\./.test(value)) {
+  if (import.meta.env?.DEV && typeof value === 'string' && /^(?:home|partner|partnerForm|about|services|projects|contact|pricing|builder)\./.test(value)) {
     const warning = `${language}:${value}`;
     if (!missingKeyWarnings.has(warning)) {
       missingKeyWarnings.add(warning);

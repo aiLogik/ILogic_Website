@@ -13,17 +13,18 @@ import AboutPage from './pages/AboutPage';
 import ServicePage from './pages/ServicePage';
 import ProjectPage from './pages/ProjectPage';
 import Contact from './pages/Contact';
+import PricingPage from './pages/PricingPage';
 
 function renderPage(language, socialConfig, pathname = '/') {
   const noop = () => {};
-  const Page = pathname === '/contact' ? Contact : pathname === '/projects' ? ProjectPage : pathname === '/services' ? ServicePage : pathname === '/about' ? AboutPage : pathname === '/partners' ? PartnersPage : Home;
+  const Page = pathname === '/pricing' ? PricingPage : pathname === '/contact' ? Contact : pathname === '/projects' ? ProjectPage : pathname === '/services' ? ServicePage : pathname === '/about' ? AboutPage : pathname === '/partners' ? PartnersPage : Home;
   const compact = pathname !== '/';
   return renderToString(<MemoryRouter initialEntries={[`${pathname}?lang=${language}`]}><LocaleProvider><SocialLinksContext.Provider value={resolveSocialLinks(socialConfig)}>
     <Header toggleMenu={noop} toggleSearch={noop} isMenuOpen={false} />
     <MobileMenu isOpen={false} toggleMenu={noop} />
     <main><Page /></main>
-    <Footer showCallout={false} compact={compact} />
-    <FloatingWhatsApp />
+    <Footer showCallout={false} compact={compact} hidePendingLinks={pathname === '/pricing'} />
+    <FloatingWhatsApp hidden={pathname === '/pricing'} />
   </SocialLinksContext.Provider></LocaleProvider></MemoryRouter>);
 }
 export const renderHome = (language, socialConfig) => renderPage(language, socialConfig);
@@ -32,3 +33,4 @@ export const renderAbout = (language, socialConfig) => renderPage(language, soci
 export const renderServices = (language, socialConfig) => renderPage(language, socialConfig, '/services');
 export const renderProjects = (language, socialConfig) => renderPage(language, socialConfig, '/projects');
 export const renderContact = (language, socialConfig) => renderPage(language, socialConfig, '/contact');
+export const renderPricing = (language, socialConfig) => renderPage(language, socialConfig, '/pricing');

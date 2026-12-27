@@ -7,6 +7,7 @@ export default function ScrollMotion() {
   const { pathname } = useLocation();
   const { language } = useLocale();
   useEffect(() => {
+    if (pathname.replace(/\/+$/, '') === '/pricing') return;
     let cancelEnhancement = () => {};
     const begin = () => { cancelEnhancement = enhanceScrollMotion(document.querySelector('main')); };
     // Keep setup out of the first paint; content stays visible while the browser is busy.

@@ -6,7 +6,7 @@ import en from '../src/i18n/partners.en.json' with { type: 'json' };
 import { translate } from '../src/i18n/locale.js';
 import { partnerFaq } from '../src/data/partnersContent.js';
 import { buildPartnersMetadata } from '../src/seo/partnersSeo.js';
-import { renderSeoHead } from '../src/seo/homeSeo.js';
+import { renderSeoHead, PRODUCTION_URL } from '../src/seo/homeSeo.js';
 
 test('partners copy is complete in both languages, without invented numeric terms', () => {
   assert.deepEqual(Object.keys(ar).sort(), Object.keys(en).sort());
@@ -25,7 +25,7 @@ test('partners metadata matches the five visible FAQs and has route-specific alt
     assert(metadata.title.length<=60);assert(metadata.description.length<=160);
     assert.match(metadata.canonical, /\/partners(?:\?lang=en)?$/);
     const head = renderSeoHead(metadata);
-    assert.match(head, /hreflang="ar" href="https:\/\/ai-logika.web.app\/partners"/);
+    assert(head.includes(`hreflang="ar" href="${PRODUCTION_URL}partners"`));
     metadata.schema['@graph'][1].mainEntity.forEach((question,index) => {
       assert.equal(question.name, copy[`partner.faq.${partnerFaq[index]}.question`]);
       assert.equal(question.acceptedAnswer.text, copy[`partner.faq.${partnerFaq[index]}.answer`]);

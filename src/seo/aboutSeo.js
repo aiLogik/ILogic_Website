@@ -14,7 +14,7 @@ export function buildAboutMetadata(language = 'ar', { socialLinks = [], heroImag
   const siteId = `${PRODUCTION_URL}#website`;
   const breadcrumbId = `${metadata.canonical}#breadcrumb`;
   metadata.schema['@graph'] = [metadata.schema['@graph'][0],
-    { '@type': 'WebSite', '@id': siteId, url: PRODUCTION_URL, name: 'ILogic', publisher: { '@id': `${PRODUCTION_URL}#organization` } },
+    { '@type': 'WebSite', '@id': siteId, url: PRODUCTION_URL, name: 'ILogik', publisher: { '@id': `${PRODUCTION_URL}#organization` } },
     { '@type': 'AboutPage', '@id': `${metadata.canonical}#webpage`, url: metadata.canonical, name: metadata.title, description: metadata.description, inLanguage: language, isPartOf: { '@id': siteId }, mainEntity: { '@id': `${PRODUCTION_URL}#organization` }, breadcrumb: { '@id': breadcrumbId } },
     { '@type': 'BreadcrumbList', '@id': breadcrumbId, itemListElement: [
       { '@type': 'ListItem', position: 1, name: copy['about.breadcrumb.home'], item: PRODUCTION_URL + (language === 'en' ? '?lang=en' : '') },
