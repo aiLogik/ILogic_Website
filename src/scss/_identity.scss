@@ -51,7 +51,7 @@ html[lang='ar'] .identity-marquee-track { animation-direction: reverse; }
   .home-showcase .home-portfolio-video { background: transparent; }
   .home-portfolio-video > video { display: block; width: 100%; height: 100%; object-fit: contain; }
   .home-laptop-mockup > .home-laptop-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  // Measured inner display of the generated 1536×1024 frame; physical coordinates stay fixed in RTL.
+  // Measured inner display of the 1536×1024 frame; physical coordinates stay fixed in RTL.
   .home-laptop-mockup > .home-laptop-screen { position: absolute; left: 10.416667%; top: 10.644531%; width: 79.166667%; height: 74.21875%; z-index: 1; object-fit: contain; border-radius: 1% / 1.6%; background: var(--surface-card); }
   .home-showcase .home-work-body { padding: 0; min-width: 0; }
   .home-showcase figure { min-width: 0; }
